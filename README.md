@@ -114,7 +114,9 @@ To publish: approve the content, set the repository Pages source to
 
 `https://thalevora.com` — confirmed by the founder as the production domain
 (Final Correction and Website Publication Authorization). The contact address
-`hello@thalevora.com` must only stay published while its mailbox is operational;
+`hello@thalevora.com` is **not published on the site** because Hostinger DNS
+shows the mailbox is not operational (MX `0 .`, SPF `v=spf1 -all`, DMARC
+`p=reject`); it must only be published once the mailbox is confirmed working.
 Instagram and Facebook links are omitted rather than invented.
 
 ## Known limitations
@@ -146,6 +148,6 @@ Instagram and Facebook links are omitted rather than invented.
    currently omitted rather than faked).
 3. Reconciliation of certificate TH-COA-0001's physical issuance and handover
    (held unpublished in `founder-review/certificate-registry-pending.json`).
-4. Confirmation that the `hello@thalevora.com` mailbox is operational.
+4. Configure and confirm an operational mailbox for `hello@thalevora.com` (real MX/SPF/DKIM/DMARC on Hostinger, preserving existing records), then publish the address on the site.
 5. Official Instagram / Facebook URLs (or confirmation that they stay omitted).
 6. Real content decision for `/exhibitions/` and `/shipping-returns/`.

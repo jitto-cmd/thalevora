@@ -1,12 +1,14 @@
 import { site } from "@/lib/site";
 
 /**
- * Builds a prefilled mailto: link.
- * Static hosting cannot process form submissions, so every enquiry route is
- * a well-formed email link (Master Plan §8).
+ * Builds a prefilled mailto: link, or returns null when no operational contact
+ * address is published (Final Correction §8: do not publish a contact email
+ * until its mailbox is operational).
  */
-export function mailto(subject: string, body: string, address: string = site.email): string {
-  return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+export function mailto(subject: string, body: string, address: string = site.email): string | null {
+  const target = address.trim();
+  if (!target) return null;
+  return `mailto:${target}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /** Body used when an enquiry is about one specific artwork. */

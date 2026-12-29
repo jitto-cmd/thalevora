@@ -106,12 +106,13 @@ export function CertificateLookup() {
         ) : result && !result.found ? (
           <p className="lookup__status">
             No matching entry was found in the published reference register. Please contact
-            THALÉVORA with the certificate ID and the artwork reference, and we will check it
-            against the records we hold.{" "}
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent("Certificate record check")}`}>
-              Request a record check
-            </a>
-            .
+            THALÉVORA with the certificate ID and the artwork reference so it can be checked
+            against the records we hold.
+            {site.email ? (
+              <>{" "}<a href={`mailto:${site.email}?subject=${encodeURIComponent("Certificate record check")}`}>Request a record check</a>.</>
+            ) : (
+              <> Direct contact details will be published once the mailbox is operational.</>
+            )}
           </p>
         ) : null}
       </div>

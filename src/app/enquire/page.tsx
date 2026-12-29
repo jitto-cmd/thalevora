@@ -17,7 +17,11 @@ export default function EnquirePage() {
       <PageHead
         eyebrow="Contact"
         title="Talk to THALÉVORA"
-        standfirst="Choose the route that fits. Each one opens a pre-addressed email — no account, no form, no waiting on a portal."
+        standfirst={
+          site.email
+            ? "Choose the route that fits. Each one opens a pre-addressed email — no account, no form, no waiting on a portal."
+            : "Choose the route that fits. Direct contact details will be published here once the mailbox is confirmed operational."
+        }
       />
 
       <div className="shell page-section">
@@ -36,12 +40,18 @@ export default function EnquirePage() {
               </div>
 
               <div className="pathway__action">
-                <a className="arrow-link" href={mailto(pathway.subject, pathway.body)}>
-                  <span>{pathway.cta}</span>
-                  <span className="arrow-link__glyph" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+                {mailto(pathway.subject, pathway.body) ? (
+                  <a className="arrow-link" href={mailto(pathway.subject, pathway.body) as string}>
+                    <span>{pathway.cta}</span>
+                    <span className="arrow-link__glyph" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                ) : (
+                  <p className="pathway__intro" style={{ margin: 0 }}>
+                    Contact details will be published once the mailbox is operational.
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -53,13 +63,16 @@ export default function EnquirePage() {
               Write to us directly
             </p>
             <p style={{ marginTop: "0.85rem", color: "var(--muted)", maxWidth: "46ch" }}>
-              {site.positioning}. Enquiries are answered personally, usually within two working
-              days.
+              {site.positioning}. {site.email ? "Enquiries are answered personally, usually within two working days." : "Contact details will be published here once the mailbox is confirmed operational."}
             </p>
           </div>
-          <a className="contact-block__email" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
+          {site.email ? (
+            <a className="contact-block__email" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          ) : (
+            <p className="contact-block__email" style={{ fontSize: "1rem" }}>Contact email pending.</p>
+          )}
         </div>
       </div>
     </>

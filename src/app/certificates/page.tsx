@@ -87,9 +87,11 @@ export default function CertificatesPage() {
               confirms that the details correspond to a record held by THALÉVORA.
             </p>
             <p>
-              If you prefer to write to us directly, email{" "}
-              <a href={`mailto:${site.email}`}>{site.email}</a> with both references and we will
-              check them against the records we hold.
+              {site.email ? (
+                <>If you prefer to write to us directly, email <a href={`mailto:${site.email}`}>{site.email}</a> with both references and we will check them against the records we hold.</>
+              ) : (
+                <>A direct contact address for record checks will be published here once the mailbox is confirmed operational.</>
+              )}
             </p>
           </div>
         </div>
@@ -102,13 +104,19 @@ export default function CertificatesPage() {
               Register last updated {certificateRegistry.updated} · {certificateRegistry.records.length}{" "}
               published record{certificateRegistry.records.length === 1 ? "" : "s"}.
             </p>
-            <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-              Need to verify by email?{" "}
-              <a href={mailto("Certificate record check", "Hello THALÉVORA,\n\nCertificate ID:\nArtwork reference:\n\n")}>
-                Request a record check
-              </a>
-              .
-            </p>
+            {mailto("Certificate record check", "Hello THALÉVORA,\n\nCertificate ID:\nArtwork reference:\n\n") ? (
+              <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
+                Need to verify by email?{" "}
+                <a href={mailto("Certificate record check", "Hello THALÉVORA,\n\nCertificate ID:\nArtwork reference:\n\n") as string}>
+                  Request a record check
+                </a>
+                .
+              </p>
+            ) : (
+              <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
+                Direct record-check contact details will be published once the mailbox is operational.
+              </p>
+            )}
           </div>
         </div>
       </div>

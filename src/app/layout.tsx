@@ -15,7 +15,7 @@ const organizationJsonLd = {
   logo: `${site.url}/brand/thalevora-header-logo.png`,
   slogan: site.tagline,
   description: site.positioningLong,
-  email: site.email,
+  ...(site.email ? { email: site.email } : {}),
 };
 
 export const metadata: Metadata = {

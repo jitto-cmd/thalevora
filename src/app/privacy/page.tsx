@@ -22,9 +22,12 @@ export default function PrivacyPage() {
         <div className="prose">
           <h2>Who is responsible</h2>
           <p>
-            THALÉVORA is an independent international art house. Questions about this notice can
-            be sent to{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>.
+            THALÉVORA is an independent international art house.{" "}
+            {site.email ? (
+              <>Questions about this notice can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</>
+            ) : (
+              <>A contact address for privacy questions will be published here once the mailbox is confirmed operational.</>
+            )}
           </p>
 
           <h2>What this website collects</h2>
@@ -75,10 +78,12 @@ export default function PrivacyPage() {
 
           <h2>Your choices</h2>
           <p>
-            You can ask what information we hold about you, ask for corrections, or ask us to
-            delete correspondence, by emailing{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>. You can also browse this entire
-            website without providing any information at all.
+            {site.email ? (
+              <>You can ask what information we hold about you, ask for corrections, or ask us to delete correspondence, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. </>
+            ) : (
+              <>You can ask what information we hold about you, ask for corrections, or ask us to delete correspondence once the contact address is published. </>
+            )}
+            You can also browse this entire website without providing any information at all.
           </p>
 
           <h2>Changes to this notice</h2>

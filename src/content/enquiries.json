@@ -1,6 +1,6 @@
 {
-  "$comment": "Enquiry pathways (Master Plan §8). GitHub Pages cannot process forms: every pathway is a prefilled mailto: link. Add a third-party form provider only with separate founder approval and a privacy-notice update.",
-  "email": "hello@thalevora.com",
+  "$comment": "Enquiry pathways (Master Plan §8). GitHub Pages cannot process forms. Enquiry CTAs use a prefilled mailto only when site.email is operational; until then the address is withheld (Final Correction §8 — do not publish a contact email until its mailbox is operational).",
+  "email": "",
   "pathways": [
     {
       "id": "collector",

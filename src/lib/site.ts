@@ -3,7 +3,8 @@ import siteJson from "@/content/site.json";
 
 /**
  * Site-wide identity values.
- * `url` and `email` are PENDING-CONFIRMATION placeholders (see README).
+ * `email` is intentionally empty until the mailbox is confirmed operational
+ * (Final Correction §8). When empty, the site must not publish a mailto link.
  */
 export const site: Site = siteJson as unknown as Site;
 

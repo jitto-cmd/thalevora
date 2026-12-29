@@ -113,12 +113,18 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
             <p className="work-detail__story">{artwork.story}</p>
 
             <div className="work-detail__actions">
-              <a className="arrow-link" href={enquiryHref}>
-                <span>{collector.cta}</span>
-                <span className="arrow-link__glyph" aria-hidden="true">
-                  →
-                </span>
-              </a>
+              {enquiryHref ? (
+                <a className="arrow-link" href={enquiryHref}>
+                  <span>{collector.cta}</span>
+                  <span className="arrow-link__glyph" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              ) : (
+                <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.92rem" }}>
+                  Enquiry contact details will be published once the mailbox is operational.
+                </p>
+              )}
               <ArrowLink href="/certificates/" variant="plain">
                 How certificates work
               </ArrowLink>

@@ -44,15 +44,14 @@ export function SiteFooter() {
               </li>
             ) : null}
             <li>
-              <a href={`mailto:${site.email}`}>Contact</a>
+              <Link href="/enquire/">Contact</Link>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="site-footer__legal">
-        © {year} {site.name} — {site.positioning.toLowerCase()}. Enquiries:{" "}
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        © {year} {site.name} — {site.positioning.toLowerCase()}.
       </div>
     </footer>
   );

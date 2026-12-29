@@ -90,9 +90,15 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           ) : null}
 
           <div style={{ marginTop: "clamp(2rem, 4vw, 2.75rem)" }}>
-            <ArrowLink href={mailto(general.subject, general.body)} variant="plain">
-              Contact THALÉVORA about this artist
-            </ArrowLink>
+            {mailto(general.subject, general.body) ? (
+              <ArrowLink href={mailto(general.subject, general.body) as string} variant="plain">
+                Contact THALÉVORA about this artist
+              </ArrowLink>
+            ) : (
+              <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.92rem" }}>
+                Contact details will be published once the mailbox is operational.
+              </p>
+            )}
           </div>
 
           <p className="artist-detail__representation">{artist.representation}</p>

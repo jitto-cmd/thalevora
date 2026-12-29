@@ -201,7 +201,13 @@ test("certificate IDs are unique", () => {
 test("site identity values are present and well formed", () => {
   assert.ok(siteData.name.includes("Ã‰"), "brand name must preserve the accent");
   assert.match(siteData.url, /^https:\/\//, "canonical url must be https");
-  assert.match(siteData.email, /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i, "contact email must be an address");
+  // Contact email is published only when the mailbox is confirmed operational (§8).
+  // An empty value is intentional and means the public site must not render a mailto link.
+  if (siteData.email) {
+    assert.match(siteData.email, /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i, "contact email must be a valid address");
+  } else {
+    assert.equal(siteData.email, "", "contact email must be empty when not operational");
+  }
   assert.ok(siteData.tagline.length > 10, "tagline missing");
 });
 
