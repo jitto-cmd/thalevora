@@ -8,7 +8,7 @@
       "pillar": "THALÉVORA journal",
       "author": "THALÉVORA",
       "date": "2026-12-28",
-      "contentStatus": "draft",
+      "contentStatus": "approved",
       "leadImage": null,
       "relatedArtworks": [],
       "blocks": [
@@ -26,14 +26,14 @@
           ]
         },
         { "kind": "h2", "text": "How we describe art" },
-        { "kind": "p", "text": "Accuracy comes before prestige language. Each work is published with its medium, its production method and its edition status as far as they are genuinely known, and we say plainly when something is still to be confirmed." },
-        { "kind": "p", "text": "Where a work is made with digital tools, or with AI assistance under human direction, that is stated on the work itself. Where a certificate records a print, we explain exactly what the certificate does and does not confirm." },
+        { "kind": "p", "text": "Accuracy comes before prestige language. Each work is published with whatever is genuinely known. Where a detail such as dimensions, edition status or production method has not been recorded, the page leaves it out rather than guessing." },
+        { "kind": "p", "text": "Where a work's production method has been recorded — for example digital tools, or AI assistance under human direction — it is stated on that work's own page. Where a certificate records a print, we explain exactly what the certificate does and does not confirm." },
         { "kind": "p", "text": "We do not invent exhibitions, awards, partnerships, provenance or edition sizes. We do not present an art-house brand as a legally registered company unless and until it is registered." },
         { "kind": "h2", "text": "What you will find here" },
         {
           "kind": "ul",
           "items": [
-            "Works — a page for each artwork, with its details, its production notes and its story.",
+            "Works — a page for each artwork, with the details we can confirm and its story.",
             "Stories — artwork stories, place and culture essays, and practical collecting notes.",
             "Artists — profiles, beginning with J.VEYRA, the founder's artistic identity.",
             "Certificates — how THALÉVORA certificates work, and how to request a record check.",
@@ -52,9 +52,9 @@
       "pillar": "Place and culture",
       "author": "THALÉVORA",
       "date": "2026-12-28",
-      "contentStatus": "draft",
+      "contentStatus": "approved",
       "leadImage": null,
-      "relatedArtworks": ["pearl-at-first-light"],
+      "relatedArtworks": ["the-pearl-legacy"],
       "blocks": [
         { "kind": "h2", "text": "An economy drawn from the sea" },
         { "kind": "p", "text": "For centuries the waters around Bahrain yielded natural pearls, and the trade that grew around them shaped the island's settlements, its merchants and its buildings. In 2012 UNESCO inscribed Pearling, Testimony of an Island Economy on the World Heritage List under criterion (iii). The serial property covers three oyster beds in the northern waters of Bahrain together with a stretch of the historic fabric of Muharraq." },
@@ -64,7 +64,7 @@
         { "kind": "p", "text": "Qal'at al-Bahrain, the ancient harbour and capital of Dilmun, stands on the northern coast and has been on the World Heritage List since 2005. Excavation there has revealed layers of occupation stretching back thousands of years. It is a genuinely significant archaeological site, and it is also simply part of the island's scenery: a stone mass set against water and sky." },
         { "kind": "h2", "text": "Where interpretation starts" },
         { "kind": "note", "text": "The following section is artistic interpretation, not historical record." },
-        { "kind": "p", "text": "A work such as Pearl at First Light borrows this vocabulary — the shell and the pearl, the dhow, the fort, gold light on water — and arranges it into something new. The arrangement, the palette and the cropping are the artist's decisions. They are not a claim about any specific place, event or period." },
+        { "kind": "p", "text": "A work such as The Pearl Legacy borrows this vocabulary — the shell and the pearl, the dhow, the fort, gold light on water — and arranges it into something new. The arrangement, the palette and the cropping are the artist's decisions. They are not a claim about any specific place, event or period." },
         { "kind": "p", "text": "The distinction matters to us. Cultural references inside an artwork are read as references. Facts about Bahrain — dates, sites, inscriptions — are stated only where they can be checked, and are listed in the sources below." },
         { "kind": "h2", "text": "Reading the work afterwards" },
         { "kind": "p", "text": "Once the facts are set aside, what remains is simpler: a palette borrowed from sunset over the Gulf, a composition built from torn and layered surfaces, and a subject that treats pearling as memory rather than merchandise. That is a reading rather than a proof — which is roughly how we would like art to be discussed." }
@@ -81,7 +81,7 @@
       "pillar": "Collecting and care",
       "author": "THALÉVORA",
       "date": "2026-12-28",
-      "contentStatus": "draft",
+      "contentStatus": "approved",
       "leadImage": null,
       "relatedArtworks": [],
       "blocks": [
@@ -103,7 +103,7 @@
           "items": [
             "It does not transfer or prove copyright ownership.",
             "It does not prove investment value, or any future value.",
-            "It does not prove that a work was painted by hand; production methods are disclosed separately on each work.",
+            "It does not prove that a work was painted by hand; a work's production method is stated on its own page where it has been recorded.",
             "It does not fix an edition size, unless that size was separately committed and recorded."
           ]
         },

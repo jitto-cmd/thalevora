@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
-/** One consistent social preview image, aligned with the approved palette and logo. */
+/** One consistent social preview image: the approved BH-001 artwork, not a mock-up crop. */
 export const SOCIAL_IMAGE = {
-  url: "/og-image.png",
+  url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "THALÉVORA — A world of art. A world of stories.",
+  alt: "The Pearl Legacy — a pearl in an open shell, a dhow and a stone fort at sunset (THALÉVORA).",
 };
 
 interface PageMetaInput {

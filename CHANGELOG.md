@@ -6,13 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [1.0.0] — Unreleased
 
 First complete build against the *THALÉVORA Website Master Plan and
-Implementation Manual v1.0*. Static export for GitHub Pages; **not yet cleared
-for production** because content approval is outstanding.
+Implementation Manual v1.0*. Static export for GitHub Pages; content-approved
+by the founder in the *Final Correction and Website Publication Authorization*
+(all 7 records `approved`, strict audit passing) and cleared for production.
 
 ### Added
 
-- Static Next.js site with 15 indexable routes plus a branded 404:
-  `/`, `/works/` and 4 artwork pages, `/stories/` and 3 story pages,
+- Bahrain – Island of Pearls catalogue records **BH-001 The Pearl Legacy**,
+  **BH-003 The Soul of Muharraq** and **BH-008 The Golden Harvest**, each with
+  the supplied artwork file used byte-for-byte, `contentStatus: "approved"`,
+  and creation date, dimensions and edition left unpublished (`null`).
+- Optimised WebP display derivatives of the three artwork masters (4.76 MB →
+  459 KB for the hero), with the original masters preserved byte-for-byte in
+  `public/images/artworks/masters/`.
+- `archive/content/artworks-archived-placeholders.json` and `archive/images/`
+  — the four mock-up placeholder records (PH-001…PH-004) and their crops,
+  archived outside the public build under the publication authorization.
+- Homepage hero (BH-001) and two gallery cards (BH-003, BH-008), selected by
+  explicit ID lookup in `src/lib/content.ts` so a placeholder can never appear
+  in the homepage by array position.
+- `founder-review/certificate-registry-pending.json` — TH-COA-0001 preserved
+  for founder review with its PDF evidence while issuance is unconfirmed.
+- Static Next.js site with 14 indexable routes plus a branded 404:
+  `/`, `/works/` and 3 artwork pages, `/stories/` and 3 story pages,
   `/artists/` and `/artists/j-veyra/`, `/certificates/`, `/enquire/`, `/privacy/`.
 - Approved homepage composition: hero field, "Now hanging" gallery, artist
   feature panel, certificate record band.
@@ -33,6 +49,34 @@ for production** because content approval is outstanding.
 - CI: `.github/workflows/deploy.yml` runs every check on pull requests and
   publishes to GitHub Pages only after the strict content gate passes.
 
+### Changed
+
+- Publication rule is now permanently approved-only in `src/lib/content.ts`:
+  `isPublicArtwork` returns true only for `contentStatus === "approved"`, and
+  the temporary `FOUNDER_AUTHORISED_PUBLIC_IDS` draft-publication exception was
+  removed. All public routes — homepage, `/works/`, artwork detail pages,
+  artist pages and story related-works — select through `publicArtworks` /
+  `isPublicArtwork`.
+- PH-001…PH-004 removed from the active catalogue and their image files
+  removed from `public/`; both are preserved in `archive/` (outside the public
+  build) and now return 404 if requested directly.
+- Introducing THALÉVORA and How to Read a Fine-Art Print Certificate no longer
+  promise production disclosures the catalogue cannot substantiate; the
+  Certificates page carries the corrected equivalent sentence, and *The Island
+  of Pearls* now references the approved BH-001 instead of the removed
+  placeholder work.
+- The social-sharing image is regenerated from the BH-001 master
+  (`/og-image.jpg`, 1200×630) instead of a mock-up crop.
+- The J. VEYRA artist record no longer publishes a placeholder statement
+  (`statement` is now nullable and omitted until the artist supplies one);
+  its editorial image rights note states the actual basis.
+- Public certificate register emptied (`records: []`) pending reconciliation
+  of TH-COA-0001's physical issuance and handover.
+- Content tests: publication-rule tests assert the approved-only rule in
+  source, that the authorisation exception stays removed, that archived
+  placeholders never re-enter the active catalogue, and that public route
+  modules never import the raw `artworks` array.
+
 ### Fixed
 
 - Brush rules inherited the surrounding text colour instead of the gold accent;
@@ -50,14 +94,15 @@ for production** because content approval is outstanding.
   the single variable files referenced in `tokens.css`; it now requests the
   `400..500` range and writes the names the stylesheet expects.
 
-### Known gaps (block production)
+### Open items (non-blocking)
 
-- All artwork images and the social preview image are crops of the approved
-  mockup and are flagged `PLACEHOLDER`.
-- Four artwork records are `placeholder`; one artist and three stories are
-  `draft`. The strict content audit fails until all are `approved`.
-- Canonical domain `https://thalevora.com` and contact `hello@thalevora.com`
-  are pending founder confirmation.
+- The written rights record and third-party rights/tool-licensing review for
+  the three Bahrain-collection artworks remain outstanding and are stated
+  honestly on each artwork page.
+- J. VEYRA's artist statement and a genuine portrait/artwork image are omitted
+  rather than faked; the profile image is still a mock-up crop (editorial use).
+- Certificate TH-COA-0001 stays unpublished until its physical issuance and
+  handover are reconciled.
 - Instagram and Facebook links are omitted because the official URLs are unknown.
 - `/exhibitions/` and `/shipping-returns/` are intentionally not routed or
   linked until real content exists.

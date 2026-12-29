@@ -2,13 +2,20 @@
 
 import { useState, type FormEvent } from "react";
 import registry from "@/content/certificate-registry.json";
+import type { CertificateRecord } from "@/lib/types";
 import { site } from "@/lib/site";
 
-type Record = (typeof registry.records)[number];
+/*
+ * The published register is typed from the shared CertificateRecord shape
+ * rather than inferred from the JSON: with `records: []` the inferred element
+ * type would be `never`, and the lookup must keep working when records are
+ * added later without touching this component.
+ */
+const records: CertificateRecord[] = registry.records as unknown as CertificateRecord[];
 
 interface Result {
   found: boolean;
-  record?: Record;
+  record?: CertificateRecord;
 }
 
 /**
@@ -28,7 +35,7 @@ export function CertificateLookup() {
       setResult(null);
       return;
     }
-    const record = registry.records.find(
+    const record = records.find(
       (entry) =>
         entry.certificateId.toUpperCase() === key || entry.artworkId.toUpperCase() === key,
     );

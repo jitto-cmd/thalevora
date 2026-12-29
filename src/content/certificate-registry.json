@@ -1,18 +1,6 @@
 {
-  "$comment": "PUBLIC VERIFICATION REGISTER ONLY. This file is bundled into the public site. It must never contain purchaser names, email addresses, addresses, payment details, private notes, drafts or unsold certificates. Add a record only when the certificate has actually been issued.",
+  "$comment": "PUBLIC VERIFICATION REGISTER ONLY. This file is bundled into the public site. It must never contain purchaser names, email addresses, addresses, payment details, private notes, drafts or unsold certificates. Add a record only when the certificate has actually been issued. TH-COA-0001 is held in founder-review/certificate-registry-pending.json pending founder confirmation of issuance.",
   "version": 1,
-  "updated": "2026-12-28",
-  "records": [
-    {
-      "certificateId": "TH-COA-0001",
-      "artworkId": "BH-003",
-      "artworkTitle": "The Soul of Muharraq",
-      "collection": null,
-      "productionRef": null,
-      "medium": null,
-      "dimensions": null,
-      "editionStatus": null,
-      "issueDate": null
-    }
-  ]
+  "updated": "2026-12-29",
+  "records": []
 }

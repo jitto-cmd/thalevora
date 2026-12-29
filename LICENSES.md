@@ -50,21 +50,20 @@ are not modified.
 
 ---
 
-## 2. Images — currently placeholder, not cleared for publication
+## 2. Images
 
 | Asset | Source | Status |
 | --- | --- | --- |
-| `public/images/artworks/*.png` (4) | Crops of the approved homepage mockup `THALEVORA_Homepage_Mockup_v4_Original_Art_Direction.png` | **PLACEHOLDER — internal design use only** |
-| `public/images/editorial/j-veyra-work-detail.png` | Crop of the same approved mockup | **PLACEHOLDER — internal design use only** |
-| `public/og-image.png` | Composed from the mockup, the brand mark and approved type | **PLACEHOLDER — internal design use only** |
+| `public/images/artworks/masters/bh-001-the-pearl-legacy.jpg`, `…bh-003…png`, `…bh-008…png` | Artwork masters supplied by the founder for THALÉVORA | **Approved for publication** (display, promotion and sale) subject to the outstanding written rights record and third-party rights/tool-licensing review recorded in each catalogue record |
+| `public/images/artworks/*.webp` (3) | Optimised WebP derivatives generated from the masters above | Same rights basis as the masters |
+| `public/og-image.jpg` | 1200×630 crop of the BH-001 master | Same rights basis as the masters |
+| `public/images/editorial/j-veyra-work-detail.png` | Crop of the approved homepage mockup | Editorial profile imagery for the J. VEYRA page — **not a catalogue artwork**; a genuine artist-supplied portrait or artwork crop should replace it when available |
+| `archive/images/*.png` (4) | Crops of the approved homepage mockup (PH-001…PH-004) | **ARCHIVED — outside the public build**, never published; retained only as design history (Final Correction and Website Publication Authorization §3–§4) |
 
-These crops exist so the layout can be judged against the approved art direction.
-They are marked `PLACEHOLDER` in `src/content/*.json` and the content audit reports
-them as unapproved, which blocks the production deploy.
-
-**They must be replaced with owned or licensed photography before launch.** Each
-record's `image.rights` field must state the actual rights basis (owned, licensed,
-or supplied with written permission) once real images are added.
+**Outstanding:** the formal written rights record for the three Bahrain – Island
+of Pearls artworks has not yet been filed, and the third-party rights/tool-
+licensing review is still open. Both are stated honestly on each artwork page
+(`rights` and `image.rights` fields) and must be completed by the founder.
 
 ---
 

@@ -45,7 +45,8 @@ export interface Artist {
   based: string | null;
   contentStatus: ContentStatus;
   bio: string;
-  statement: string;
+  /** Artist statement — null until the artist supplies and approves one. */
+  statement: string | null;
   media: string[];
   image: ImageAsset;
   links: { label: string; url: string }[];

@@ -1,7 +1,7 @@
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
 import { BrushRule } from "@/components/BrushRule";
-import { artists, artworks, featuredArtwork } from "@/lib/content";
+import { artists, homepageGallery, homepageHero } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
@@ -13,7 +13,8 @@ export const metadata = pageMeta({
 });
 
 const founderArtist = artists[0];
-const galleryWorks = artworks.slice(1, 4);
+const featuredArtwork = homepageHero;
+const galleryWorks = homepageGallery;
 
 export default function HomePage() {
   return (

@@ -1,6 +1,6 @@
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { PageHead } from "@/components/PageHead";
-import { artworks } from "@/lib/content";
+import { publicArtworks } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -20,7 +20,7 @@ export default function WorksPage() {
       />
       <div className="shell page-section">
         <div className="works-grid">
-          {artworks.map((artwork, index) => (
+          {publicArtworks.map((artwork, index) => (
             <ArtworkCard key={artwork.slug} artwork={artwork} priority={index < 2} headingLevel="h2" />
           ))}
         </div>

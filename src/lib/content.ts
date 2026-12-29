@@ -32,16 +32,47 @@ export function getStory(slug: string): Story | undefined {
   return stories.find((s) => s.slug === slug);
 }
 
+/**
+ * Publication rule (Final Correction and Website Publication Authorization §3):
+ * only `approved` records are eligible for publication. Draft and placeholder
+ * records are never publicly rendered, and there is no per-ID exception.
+ */
+export function isPublicArtwork(artwork: Artwork): boolean {
+  return artwork.contentStatus === "approved";
+}
+
+/** Every artwork cleared for public display. All public routes must select from this. */
+export const publicArtworks: Artwork[] = artworks.filter(isPublicArtwork);
+
 export function artworksByArtist(artistName: string): Artwork[] {
-  return artworks.filter((a) => a.artist === artistName);
+  return publicArtworks.filter((a) => a.artist === artistName);
 }
 
 export function relatedArtworks(artwork: Artwork, limit = 3): Artwork[] {
-  return artworks.filter((a) => a.slug !== artwork.slug).slice(0, limit);
+  return publicArtworks.filter((a) => a.slug !== artwork.slug).slice(0, limit);
 }
 
-/** The work shown in the homepage hero. */
-export const featuredArtwork: Artwork = artworks[0];
+/** Homepage hero (Founder Implementation Authorization §7): BH-001. */
+export const homepageHero: Artwork = lookupHomepage("BH-001");
+
+/** Homepage gallery cards (§7): BH-003 and BH-008. */
+export const homepageGallery: Artwork[] = ["BH-003", "BH-008"].map(lookupHomepage);
+
+/**
+ * Resolves a homepage ID by explicit lookup — a missing record throws at
+ * build time rather than silently falling back to another work (placeholders
+ * can never leak into the homepage by array position).
+ */
+function lookupHomepage(id: string): Artwork {
+  const artwork = artworks.find((a) => a.id === id);
+  if (!artwork) {
+    throw new Error(`Homepage artwork ${id} is missing from src/content/artworks.json`);
+  }
+  if (!isPublicArtwork(artwork)) {
+    throw new Error(`Homepage artwork ${id} is not cleared for public display`);
+  }
+  return artwork;
+}
 
 /** Publication date used for editorial metadata (ISO, YYYY-MM-DD). */
 export function formatDate(iso: string): string {

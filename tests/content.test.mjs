@@ -44,9 +44,79 @@ test("artwork records are complete and unique", () => {
 test("artwork fields follow the controlled vocabulary of the plan", () => {
   for (const artwork of artworksData.artworks) {
     if (artwork.year) assert.match(artwork.year, /^\d{4}$/, `year must be a plain year: ${artwork.slug}`);
-    if (artwork.id.startsWith("BH-")) {
-      assert.equal(artwork.contentStatus, "approved", `${artwork.id} must be approved before publication`);
-    }
+  }
+});
+
+/*
+ * Publication rule (Final Correction and Website Publication Authorization §3):
+ * only `approved` records may ever be publicly rendered — drafts and
+ * placeholders are never public, and there is no per-ID exception such as the
+ * removed FOUNDER_AUTHORISED_PUBLIC_IDS allowlist. The rule is read from
+ * src/lib/content.ts so the test cannot drift from the code the build uses.
+ */
+const contentSource = await readFile(new URL("../src/lib/content.ts", import.meta.url), "utf8");
+
+test("publication rule is approved-only with no per-ID exception", () => {
+  assert.equal(
+    /FOUNDER_AUTHORISED_PUBLIC_IDS/.test(contentSource),
+    false,
+    "the draft-publication exception must be removed (Authorization §3)",
+  );
+  assert.match(
+    contentSource,
+    /function isPublicArtwork\([^)]*\)[^{]*\{\s*return artwork\.contentStatus === "approved";/,
+    "isPublicArtwork must return true only for approved records",
+  );
+  assert.match(
+    contentSource,
+    /export const publicArtworks: Artwork\[\] = artworks\.filter\(isPublicArtwork\);/,
+    "publicArtworks must be filtered through isPublicArtwork",
+  );
+});
+
+test("archived placeholders are preserved outside the active catalogue", async () => {
+  const archive = JSON.parse(
+    await readFile(new URL("../archive/content/artworks-archived-placeholders.json", import.meta.url), "utf8"),
+  );
+
+  const archivedIds = archive.artworks.map((a) => a.id);
+  assert.deepEqual(archivedIds, ["PH-001", "PH-002", "PH-003", "PH-004"], "all four placeholder records must be preserved in the archive");
+  for (const record of archive.artworks) {
+    assert.equal(record.contentStatus, "placeholder", `archived ${record.id} must keep its placeholder status`);
+  }
+
+  const activeIds = new Set(artworksData.artworks.map((a) => a.id));
+  const activeSlugs = new Set(artworksData.artworks.map((a) => a.slug));
+  for (const id of archivedIds) {
+    assert.equal(activeIds.has(id), false, `${id} must not be in the active catalogue`);
+  }
+  for (const record of archive.artworks) {
+    assert.equal(activeSlugs.has(record.slug), false, `archived slug ${record.slug} must not be in the active catalogue`);
+  }
+
+  // Every record left in the active catalogue must be approved for publication.
+  for (const artwork of artworksData.artworks) {
+    assert.equal(artwork.contentStatus, "approved", `${artwork.id} must be approved before publication`);
+  }
+});
+
+test("public route modules select artworks through the publication rule", async () => {
+  const publicPages = [
+    "src/app/page.tsx",
+    "src/app/works/page.tsx",
+    "src/app/works/[slug]/page.tsx",
+    "src/app/stories/[slug]/page.tsx",
+    "src/app/artists/[slug]/page.tsx",
+  ];
+  const rawImport = /import\s*\{[^}]*\bartworks\b[^}]*\}\s*from\s*"@\/lib\/content"/;
+
+  for (const page of publicPages) {
+    const source = readFile(new URL(`../${page}`, import.meta.url), "utf8");
+    assert.doesNotMatch(
+      await source,
+      rawImport,
+      `${page} must not import the raw artworks array; use publicArtworks / isPublicArtwork`,
+    );
   }
 });
 

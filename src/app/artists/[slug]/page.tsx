@@ -67,9 +67,11 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             <StatusNotice status={artist.contentStatus} />
           </div>
 
-          <p className="artist-detail__statement" style={{ marginTop: "1.5rem" }}>
-            {artist.statement}
-          </p>
+          {artist.statement ? (
+            <p className="artist-detail__statement" style={{ marginTop: "1.5rem" }}>
+              {artist.statement}
+            </p>
+          ) : null}
 
           <p className="artist-feature__text" style={{ marginTop: "1.5rem", maxWidth: "62ch" }}>
             {artist.bio}

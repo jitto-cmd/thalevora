@@ -1,0 +1,108 @@
+{
+  "$comment": "ARCHIVED — NOT PART OF THE PUBLIC BUILD. Placeholder records PH-001…PH-004 removed from src/content/artworks.json under the Final Correction and Website Publication Authorization §3. They are preserved here verbatim (fields, values and status unchanged) together with their image files in archive/images/. They must never be re-inserted into the active catalogue without explicit founder authorization and factual reconciliation. Archived: 2026-12-29.",
+  "archivedFrom": "src/content/artworks.json",
+  "archivedOn": "2026-12-29",
+  "authorization": "Final Correction and Website Publication Authorization §3 — Remove PH-001 through PH-004 from the active public catalogue; preserve archival copies outside the public build.",
+  "artworks": [
+    {
+      "id": "PH-001",
+      "slug": "pearl-at-first-light",
+      "title": "Pearl at First Light",
+      "artist": "J. Veyra",
+      "year": "2026",
+      "collection": null,
+      "country": "Bahrain",
+      "medium": null,
+      "processDisclosure": null,
+      "dimensions": null,
+      "edition": null,
+      "availability": "enquire",
+      "contentStatus": "placeholder",
+      "image": {
+        "src": "/images/artworks/pearl-at-first-light.png",
+        "width": 654,
+        "height": 655,
+        "alt": "A large pearl resting in an open shell in the foreground, with a dhow sailing across a gold-lit sea towards a stone fort under a hazy sunset sky, framed by torn gold-leaf textures.",
+        "rights": "PLACEHOLDER — cropped from the founder-approved homepage mock-up. Replace with an approved artwork master and verified metadata before launch."
+      },
+      "story": "A contemporary interpretation of Bahrain, its pearling heritage and the light of the Gulf.",
+      "storyNote": "PLACEHOLDER copy taken from the approved mock-up; confirm or replace with the artist's own statement.",
+      "rights": "PLACEHOLDER — rights status not yet recorded. Do not publish until a rights entry exists."
+    },
+    {
+      "id": "PH-002",
+      "slug": "the-courtyard",
+      "title": "The Courtyard",
+      "artist": "J. Veyra",
+      "year": null,
+      "collection": null,
+      "country": "Bahrain",
+      "medium": "Print",
+      "processDisclosure": null,
+      "dimensions": null,
+      "edition": null,
+      "availability": "enquire",
+      "contentStatus": "placeholder",
+      "image": {
+        "src": "/images/artworks/the-courtyard.png",
+        "width": 302,
+        "height": 302,
+        "alt": "A sunlit traditional courtyard with a carved wooden screen, a wind tower framed by an archway, a patterned daybed, brass coffee pot and a small tree in a stone planter.",
+        "rights": "PLACEHOLDER — cropped from the founder-approved homepage mock-up. Replace with an approved artwork master and verified metadata before launch."
+      },
+      "story": "PLACEHOLDER — one-sentence description to be written and approved for this work.",
+      "storyNote": "PLACEHOLDER copy.",
+      "rights": "PLACEHOLDER — rights status not yet recorded. Do not publish until a rights entry exists."
+    },
+    {
+      "id": "PH-003",
+      "slug": "someone-looking-up",
+      "title": "Someone Looking Up",
+      "artist": "J. Veyra",
+      "year": null,
+      "collection": null,
+      "country": null,
+      "medium": null,
+      "processDisclosure": null,
+      "dimensions": null,
+      "edition": null,
+      "availability": "enquire",
+      "contentStatus": "placeholder",
+      "image": {
+        "src": "/images/artworks/someone-looking-up.png",
+        "width": 443,
+        "height": 375,
+        "alt": "A face in profile tilted upwards, painted in overlapping blocks of deep red, ochre, violet and teal with visible distressed texture.",
+        "rights": "PLACEHOLDER — cropped from the founder-approved homepage mock-up. Replace with an approved artwork master and verified metadata before launch."
+      },
+      "story": "PLACEHOLDER — one-sentence description to be written and approved for this work.",
+      "storyNote": "PLACEHOLDER copy. The mock-up notes the medium as 'to be confirmed'.",
+      "rights": "PLACEHOLDER — rights status not yet recorded. Do not publish until a rights entry exists."
+    },
+    {
+      "id": "PH-004",
+      "slug": "evening-welcome",
+      "title": "Evening Welcome",
+      "artist": "J. Veyra",
+      "year": null,
+      "collection": null,
+      "country": "Bahrain",
+      "medium": "Print",
+      "processDisclosure": null,
+      "dimensions": null,
+      "edition": null,
+      "availability": "enquire",
+      "contentStatus": "placeholder",
+      "image": {
+        "src": "/images/artworks/evening-welcome.png",
+        "width": 285,
+        "height": 302,
+        "alt": "A brass dallah coffee pot and a bowl of dates on a tray beside a small cup, set on a balcony overlooking palm trees at sunset.",
+        "rights": "PLACEHOLDER — cropped from the founder-approved homepage mock-up. Replace with an approved artwork master and verified metadata before launch."
+      },
+      "story": "PLACEHOLDER — one-sentence description to be written and approved for this work.",
+      "storyNote": "PLACEHOLDER copy.",
+      "rights": "PLACEHOLDER — rights status not yet recorded. Do not publish until a rights entry exists."
+    }
+  ]
+}

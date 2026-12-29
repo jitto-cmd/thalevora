@@ -4,14 +4,14 @@ import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
 import { StatusNotice } from "@/components/StatusNotice";
 import enquiries from "@/content/enquiries.json";
-import { artworks, getArtwork, relatedArtworks } from "@/lib/content";
+import { getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
 import { artworkEnquiryBody, mailto } from "@/lib/mail";
 import { pageMeta } from "@/lib/meta";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return artworks.map((artwork) => ({ slug: artwork.slug }));
+  return publicArtworks.map((artwork) => ({ slug: artwork.slug }));
 }
 
 export async function generateMetadata({
@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const artwork = getArtwork(slug);
-  if (!artwork) return {};
+  if (!artwork || !isPublicArtwork(artwork)) return {};
   return pageMeta({
     title: `${artwork.title} — ${artwork.artist}`,
     description: artwork.story,
@@ -40,7 +40,7 @@ const availabilityLabel: Record<string, string> = {
 export default async function ArtworkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const artwork = getArtwork(slug);
-  if (!artwork) notFound();
+  if (!artwork || !isPublicArtwork(artwork)) notFound();
 
   const collector = enquiries.pathways.find((p) => p.id === "collector")!;
   const facts: Array<[string, string]> = [

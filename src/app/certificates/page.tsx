@@ -71,8 +71,8 @@ export default function CertificatesPage() {
               <li>It does not transfer or prove exclusive copyright ownership.</li>
               <li>It does not prove investment value, or any future value.</li>
               <li>
-                It does not prove that a work was painted by hand; production methods are
-                disclosed separately on each work.
+                It does not prove that a work was painted by hand; a work&rsquo;s production
+                method is stated on its own page where it has been recorded.
               </li>
               <li>
                 It does not confirm an edition limit, unless that limit was separately committed

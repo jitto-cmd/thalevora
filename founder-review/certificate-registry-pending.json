@@ -1,0 +1,27 @@
+{
+  "$comment": "FOUNDER REVIEW ONLY — NOT PUBLISHED. This file lives outside src/ and is never bundled into the site. It preserves certificate TH-COA-0001 pending founder confirmation that the certificate was actually issued. Source evidence: THALEVORA_COA_BH-003_TH-SOUL-OF-MUHARRAQ_TH-COA-0001.pdf (text extracted 2026-12-29). Do not move a record into src/content/certificate-registry.json until issuance is confirmed in writing.",
+  "version": 1,
+  "updated": "2026-12-29",
+  "records": [
+    {
+      "certificateId": "TH-COA-0001",
+      "artworkId": "BH-003",
+      "artworkTitle": "The Soul of Muharraq",
+      "collection": "Bahrain – Island of Pearls",
+      "productionRef": "THA-PR-001",
+      "medium": "Canvas",
+      "dimensions": "16 × 16 cm",
+      "editionStatus": "Limited edition — 01/25",
+      "productionDate": "2026-12-23",
+      "issueDate": "2026-12-28",
+      "issuanceConfirmed": false,
+      "evidence": {
+        "file": "THALEVORA_COA_BH-003_TH-SOUL-OF-MUHARRAQ_TH-COA-0001.pdf",
+        "productionNote": "AI-assisted, human-directed artwork; digitally refined and produced as a fine art print.",
+        "signatoryBlock": "Founder & Authorised Signatory — THALÉVORA",
+        "extractedOn": "2026-12-29"
+      },
+      "note": "The signed PDF asserts issue date 28 Dec 2026, edition 01/25, canvas print 16×16 cm. Actual issuance remains unconfirmed by the founder; record preserved unpublished per Website Completion Authorization §11."
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
 import { StatusNotice } from "@/components/StatusNotice";
 import { StoryBody } from "@/components/StoryBody";
-import { formatDate, getArtwork, getStory, stories } from "@/lib/content";
+import { formatDate, getArtwork, getStory, isPublicArtwork, stories } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
@@ -52,7 +52,10 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
 
   const related = story.relatedArtworks
     .map((artworkSlug) => getArtwork(artworkSlug))
-    .filter((artwork): artwork is NonNullable<typeof artwork> => Boolean(artwork));
+    .filter(
+      (artwork): artwork is NonNullable<typeof artwork> =>
+        artwork !== undefined && isPublicArtwork(artwork),
+    );
 
   const jsonLd = articleJsonLd(story);
 

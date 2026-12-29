@@ -3,8 +3,9 @@
 Static editorial website for THALÉVORA, an independent international art house.
 Built with Next.js (App Router) and exported as plain HTML for GitHub Pages.
 
-- **Status:** built and verified locally. **Not cleared for production** — placeholder
-  and draft content is still present, and the deploy job is gated until it is approved.
+- **Status:** built, content-approved and verified locally. All 7 content
+  records are `approved`, so `audit:content:strict` passes and the deploy job
+  is cleared to publish.
 - **Spec:** follows *THALÉVORA Website Master Plan and Implementation Manual v1.0*.
 - **Stack:** Next.js 16 · React 19 · TypeScript · no backend, no database, no paid services.
 
@@ -111,27 +112,40 @@ To publish: approve the content, set the repository Pages source to
 
 ### Live URL
 
-`https://thalevora.com` — **pending confirmation.** The domain and the contact
-address `hello@thalevora.com` are placeholders flagged `PENDING-CONFIRMATION`
-in `src/content/site.json`; they must be confirmed before launch.
+`https://thalevora.com` — confirmed by the founder as the production domain
+(Final Correction and Website Publication Authorization). The contact address
+`hello@thalevora.com` must only stay published while its mailbox is operational;
+Instagram and Facebook links are omitted rather than invented.
 
 ## Known limitations
 
-- **Images are placeholders.** Artwork and editorial images are crops taken from the
-  approved homepage mockup. They are flagged `PLACEHOLDER` and are for layout/visual
-  direction only until owned or licensed photography replaces them.
+- **Artwork images are optimised WebP derivatives** generated from the
+  founder-supplied masters, which are preserved byte-for-byte in
+  `public/images/artworks/masters/`. The four mock-up placeholder crops
+  (PH-001…PH-004) are archived outside the public build in `archive/images/`
+  and can no longer be fetched.
+- **J. VEYRA profile imagery** is still a crop of the approved homepage
+  mock-up (editorial use, stated in `image.rights`); a genuine portrait or
+  artwork crop should replace it when the artist supplies one. No artist
+  statement is published until one is supplied and approved.
 - **No social links in the footer.** Official Instagram/Facebook URLs are unknown, so
   they are omitted rather than invented.
 - **Certificate lookup is client-side.** It checks a published JSON register shipped
   with the site; it confirms a record exists, it is not a cryptographic authentication
-  system. There is no server and no live database.
+  system. There is no server and no live database. The register is intentionally
+  empty until TH-COA-0001's physical issuance and handover are reconciled.
 - **Enquiries are `mailto:` only.** No server-side forms, no analytics, no cookies.
-- **Content gate blocks CI deploy by design** until the founder approves every record.
+- **Content gate stays armed.** Any future record below `approved` fails
+  `audit:content:strict` and blocks the CI deploy by design.
 
 ## Pending founder inputs
 
-1. Approval of the 4 artwork records and 4 artist/story records (`contentStatus` → `approved`).
-2. Confirmation of the canonical domain and contact email.
-3. Owned or licensed photography to replace placeholder images.
-4. Official Instagram / Facebook URLs (or confirmation that they stay omitted).
-5. Real content decision for `/exhibitions/` and `/shipping-returns/`.
+1. Written rights record and third-party rights/tool-licensing review for the
+   three Bahrain – Island of Pearls artworks (stated honestly on each page).
+2. J. VEYRA artist statement and a genuine portrait/artwork image (both
+   currently omitted rather than faked).
+3. Reconciliation of certificate TH-COA-0001's physical issuance and handover
+   (held unpublished in `founder-review/certificate-registry-pending.json`).
+4. Confirmation that the `hello@thalevora.com` mailbox is operational.
+5. Official Instagram / Facebook URLs (or confirmation that they stay omitted).
+6. Real content decision for `/exhibitions/` and `/shipping-returns/`.
