@@ -1,0 +1,75 @@
+{
+  "$comment": "Enquiry pathways (Master Plan §8). GitHub Pages cannot process forms: every pathway is a prefilled mailto: link. Add a third-party form provider only with separate founder approval and a privacy-notice update.",
+  "email": "hello@thalevora.com",
+  "pathways": [
+    {
+      "id": "collector",
+      "audience": "Collector / buyer",
+      "cta": "Enquire about this work",
+      "subject": "Artwork enquiry",
+      "intro": "Tell us which work you are interested in and how you would like it delivered. We reply with availability, formats and lead times.",
+      "requestInfo": [
+        "Artwork reference",
+        "Desired format (original or authorised print)",
+        "Country of delivery",
+        "Message",
+        "Name and email — optional"
+      ],
+      "body": "Hello THALÉVORA,\n\nI would like to enquire about a work.\n\nArtwork reference:\nDesired format (original / authorised print):\nCountry of delivery:\nMessage:\n\nName (optional):\nEmail (optional):\n"
+    },
+    {
+      "id": "designer",
+      "audience": "Interior designer / architect",
+      "cta": "Discuss art for a space",
+      "subject": "Art for a space — project enquiry",
+      "intro": "Share the project and the space, and we will come back with works that fit the scale, light and mood you are working with.",
+      "requestInfo": [
+        "Project type",
+        "Location / country",
+        "Approximate wall or space dimensions",
+        "Style or brief",
+        "Timeline"
+      ],
+      "body": "Hello THALÉVORA,\n\nI would like to discuss art for a space.\n\nProject type:\nLocation / country:\nApproximate wall or space dimensions:\nStyle or brief:\nTimeline:\n\nName:\nEmail:\n"
+    },
+    {
+      "id": "hospitality",
+      "audience": "Hospitality / property professional",
+      "cta": "Request an art sourcing discussion",
+      "subject": "Art sourcing discussion",
+      "intro": "For hotels, residences, offices and developments. Tell us about the property and the stage you are at.",
+      "requestInfo": [
+        "Property type",
+        "Number of spaces",
+        "Location",
+        "Project stage",
+        "Budget range — only if useful"
+      ],
+      "body": "Hello THALÉVORA,\n\nI would like to request an art sourcing discussion.\n\nProperty type:\nNumber of spaces:\nLocation:\nProject stage:\nBudget range (optional):\n\nName:\nEmail:\n"
+    },
+    {
+      "id": "artist",
+      "audience": "Artist",
+      "cta": "Submit your work",
+      "subject": "Artist submission",
+      "intro": "We review submissions slowly and carefully. Send a portfolio link and a short introduction; please only send material you have the rights to share.",
+      "requestInfo": [
+        "Artist name",
+        "Portfolio link",
+        "Short introduction",
+        "Contact details",
+        "Confirmation of rights to the submitted materials"
+      ],
+      "body": "Hello THALÉVORA,\n\nI would like to submit work for consideration.\n\nArtist name:\nPortfolio link:\nShort introduction:\nContact details:\n\nI confirm that I hold the rights to the materials submitted.\n"
+    },
+    {
+      "id": "general",
+      "audience": "General visitor",
+      "cta": "Contact THALÉVORA",
+      "subject": "General enquiry",
+      "intro": "Questions about an order, a certificate record, a story on the site, or anything else.",
+      "requestInfo": ["Name", "Email", "Subject", "Message"],
+      "body": "Hello THALÉVORA,\n\nName:\nEmail:\nSubject:\nMessage:\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$comment": "Single source of truth for site-wide identity values. PENDING-CONFIRMATION fields are flagged in README.md and must be confirmed by the founder before launch.",
+  "name": "THALÉVORA",
+  "nameAscii": "THALEVORA",
+  "tagline": "A world of art. A world of stories.",
+  "taglineUpper": "A WORLD OF ART. A WORLD OF STORIES.",
+  "positioning": "An independent international art house",
+  "positioningLong": "An independent international art house focused on discovering, curating and sharing distinctive artworks and connecting artists with collectors and art appreciators.",
+  "coreIdeas": ["Discover", "Curate", "Connect", "Collect"],
+  "url": "https://thalevora.com",
+  "email": "hello@thalevora.com",
+  "location": "Bahrain",
+  "instagram": "",
+  "facebook": "",
+  "enquiriesNote": "Private viewings by appointment."
+}

@@ -1,0 +1,25 @@
+{
+  "$comment": "Artist profiles. Only artists with permission may be published. J.VEYRA is the founder's artistic identity; no independent artist is represented by THALÉVORA. contentStatus: 'placeholder' | 'draft' | 'approved' (see artworks.json).",
+  "artists": [
+    {
+      "slug": "j-veyra",
+      "name": "J.VEYRA",
+      "displayName": "J. Veyra",
+      "role": "Founder artist",
+      "based": "Bahrain",
+      "contentStatus": "draft",
+      "bio": "J. Veyra is an emerging visual artist based in Bahrain, exploring memory, place and emotion through form, colour and atmosphere, with a digital and AI-assisted practice.",
+      "statement": "PLACEHOLDER — artist statement to be supplied and approved by the artist.",
+      "media": ["Digital and AI-assisted practice"],
+      "image": {
+        "src": "/images/editorial/j-veyra-work-detail.png",
+        "width": 687,
+        "height": 540,
+        "alt": "Close detail of a mixed-media portrait: an eye and cheek built from torn blocks of ochre, cream, red and deep violet with visible cracked texture.",
+        "rights": "PLACEHOLDER — detail crop from the approved homepage mock-up. Replace with an approved portrait or artwork crop before launch."
+      },
+      "links": [],
+      "representation": "J.VEYRA is the founder's artistic identity. THALÉVORA represents no other artist at this time; no written representation agreement exists for any independent artist."
+    }
+  ]
+}
