@@ -1,12 +1,12 @@
 {
   "$comment": "Enquiry pathways (Positioning V2). GitHub Pages cannot process forms. Enquiry CTAs use prefilled mailto only when site.email is operational; until then the address is withheld. Do not present THALÉVORA as the legal contracting party.",
-  "email": "",
+  "email": "hello@thalevora.com",
   "pathways": [
     {
       "id": "collector",
       "audience": "Collector / buyer",
       "cta": "Enquire about a work",
-      "subject": "Artwork enquiry",
+      "subject": "THALÉVORA — Artwork enquiry",
       "intro": "Browse the catalogue and express interest in a specific work. Enquiries about availability and possible acquisition can be directed to a registered partner gallery or concept store when an appropriate relationship has been confirmed.",
       "requestInfo": [
         "Artwork reference or title",
@@ -20,7 +20,7 @@
       "id": "gallery",
       "audience": "Gallery / concept store",
       "cta": "Discuss a potential partnership",
-      "subject": "Partnership enquiry",
+      "subject": "THALÉVORA — Gallery partnership enquiry",
       "intro": "Express interest in discussing a potential partnership for catalogue works, customer profile, price ranges and possible commercial arrangements.",
       "requestInfo": [
         "Name of gallery or concept store",
@@ -35,7 +35,7 @@
       "id": "artist",
       "audience": "Artist",
       "cta": "Submit your work",
-      "subject": "Artist submission",
+      "subject": "THALÉVORA — Artist submission",
       "intro": "We review submissions slowly and carefully. Send a portfolio link and a short introduction; please only send material you have the rights to share. Make clear that submission or discussion does not create representation.",
       "requestInfo": [
         "Artist name",
@@ -50,7 +50,7 @@
       "id": "designer",
       "audience": "Interior designer / architect",
       "cta": "Discuss art for a space",
-      "subject": "Art for a space — project enquiry",
+      "subject": "THALÉVORA — Interior design / hospitality enquiry",
       "intro": "Share the project and the space, and we will advise on works that may fit the scale, light and mood you are working with.",
       "requestInfo": [
         "Project type",
@@ -64,7 +64,7 @@
       "id": "hospitality",
       "audience": "Hospitality / property professional",
       "cta": "Request art for a property",
-      "subject": "Art for a property — project enquiry",
+      "subject": "THALÉVORA — General enquiry",
       "intro": "For hotels, residences, offices and developments. Tell us about the property and the stage you are at.",
       "requestInfo": [
         "Property type",
@@ -78,7 +78,7 @@
       "id": "general",
       "audience": "General visitor",
       "cta": "Contact THALÉVORA",
-      "subject": "General enquiry",
+      "subject": "THALÉVORA — General enquiry",
       "intro": "Questions about catalogue works, published certificate records, editorial content or general information about THALÉVORA.",
       "requestInfo": ["Name", "Email", "Subject", "Message"],
       "body": "Hello THALÉVORA,\n\nName:\nEmail:\nSubject:\nMessage:\n"

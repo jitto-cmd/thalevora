@@ -57,7 +57,7 @@ export default function EnquirePage() {
               Write to us directly
             </p>
             <p style={{ marginTop: "0.85rem", color: "var(--muted)", maxWidth: "46ch" }}>
-              {site.positioning}. {site.email ? "Enquiries are answered personally, usually within two working days." : "Contact details will be published here once the mailbox is confirmed operational."}
+              {site.positioning}. Enquiries are answered personally, usually within two working days. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
           </div>
           {site.email ? (
