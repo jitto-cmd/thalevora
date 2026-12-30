@@ -57,7 +57,10 @@ export default function EnquirePage() {
               Write to us directly
             </p>
             <p style={{ marginTop: "0.85rem", color: "var(--muted)", maxWidth: "46ch" }}>
-              {site.positioning}. Enquiries are answered personally, usually within two working days. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>
+              THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions.
+</p>
+            <p style={{ marginTop: "1.5rem", color: "var(--muted)", textAlign: "right" }}>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
           </div>
           {site.email ? (
