@@ -75,6 +75,31 @@
       "story": "A gold-toned composition from the Bahrain – Island of Pearls collection, built around dates, coffee and Gulf hospitality.",
       "storyNote": "Description written from the supplied artwork file and approved with the catalogue record by the founder (Final Correction and Website Publication Authorization §2).",
       "rights": "Created for THALÉVORA under founder-led creative direction. Authorised for display, promotion and sale subject to applicable third-party rights and tool licensing; the written rights record and third-party rights review are still outstanding."
+    },
+    {
+      "id": "JV-002",
+      "slug": "j-veyra-still-waiting-still-here",
+      "title": "Still Waiting, Still Here",
+      "artist": "J. VEYRA",
+      "year": null,
+      "collection": "Artist's Perspective",
+      "country": null,
+      "medium": "Digital and AI-assisted artwork",
+      "processDisclosure": "Original creative concept and artistic direction by J. VEYRA. Digital and AI-assisted artwork.",
+      "dimensions": "1536 × 1024 pixels",
+      "edition": null,
+      "availability": "enquire",
+      "contentStatus": "approved",
+      "image": {
+        "src": "/images/artworks/j-veyra-still-waiting-still-here.png",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Still Waiting, Still Here — a digital and AI-assisted artwork by J. VEYRA.",
+        "rights": "© 2026 J. VEYRA. All rights reserved."
+      },
+      "story": "Some journeys are measured not by distance, but by the time we spend moving forward without knowing whether we will ever reach the destination.\nThrough weathered thresholds, interrupted traces and a fragile flowering branch, this work reflects the weight of waiting, repeated effort and the quiet persistence of hope.\nIt is not a promise of arrival. It is a reflection on the decision to remain, even when the way ahead is uncertain.",
+      "storyNote": "Artist's Perspective edition",
+      "rights": "© 2026 J. VEYRA. All rights reserved."
     }
   ]
 }
