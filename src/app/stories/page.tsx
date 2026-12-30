@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHead } from "@/components/PageHead";
-import { formatDate, stories } from "@/lib/content";
+import { formatDate, getArtwork, isPublicArtwork, stories } from "@/lib/content";
+import type { Story } from "@/lib/types";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
@@ -10,7 +11,22 @@ export const metadata = pageMeta({
   path: "/stories/",
 });
 
+/**
+ * Returns the first public related artwork's image for a story, if one exists.
+ * Thumbnails reuse the existing approved artwork assets; no new imagery is created.
+ */
+function storyThumbnail(story: Story) {
+  for (const slug of story.relatedArtworks) {
+    const artwork = getArtwork(slug);
+    if (artwork && isPublicArtwork(artwork)) {
+      return artwork.image;
+    }
+  }
+  return null;
+}
+
 export default function StoriesPage() {
+  const [featured, ...rest] = stories;
   return (
     <>
       <PageHead
@@ -19,19 +35,43 @@ export default function StoriesPage() {
         standfirst="Artwork stories, place and culture essays and practical notes on collecting. Fewer pieces, published only when they are ready."
       />
       <div className="shell page-section">
+        <article className="story-index__item story-index__item--featured">
+          <p className="story-index__meta">{featured.pillar}</p>
+          <h2 className="story-index__title">
+            <Link href={`/stories/${featured.slug}/`}>{featured.title}</Link>
+          </h2>
+          <p className="story-index__standfirst">{featured.standfirst}</p>
+          <p className="story-index__date">
+            {formatDate(featured.date)} · {featured.author}
+          </p>
+        </article>
         <ul className="story-index">
-          {stories.map((story) => (
-            <li className="story-index__item" key={story.slug}>
-              <p className="story-index__meta">{story.pillar}</p>
-              <h2 className="story-index__title">
-                <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
-              </h2>
-              <p className="story-index__standfirst">{story.standfirst}</p>
-              <p className="story-index__date">
-                {formatDate(story.date)} · {story.author}
-              </p>
-            </li>
-          ))}
+          {rest.map((story) => {
+            const image = storyThumbnail(story);
+            return (
+              <li className="story-index__item" key={story.slug}>
+                {image ? (
+                  <img
+                    className="story-index__thumb"
+                    src={image.src}
+                    width={image.width}
+                    height={image.height}
+                    alt={image.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null}
+                <p className="story-index__meta">{story.pillar}</p>
+                <h2 className="story-index__title">
+                  <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
+                </h2>
+                <p className="story-index__standfirst">{story.standfirst}</p>
+                <p className="story-index__date">
+                  {formatDate(story.date)} · {story.author}
+                </p>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>

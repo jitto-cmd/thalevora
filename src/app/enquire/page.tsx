@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Enquire",
   description:
-    "Contact THALÉVORA about acquiring an artwork, sourcing art for a space, artist submissions and general enquiries.",
+    "Contact THALÉVORA about acquiring an artwork, artist submissions, or discussing a potential partnership. No direct sales, checkout or payment is available on this site.",
   path: "/enquire/",
 });
 
@@ -17,11 +17,7 @@ export default function EnquirePage() {
       <PageHead
         eyebrow="Contact"
         title="Talk to THALÉVORA"
-        standfirst={
-          site.email
-            ? "Choose the route that fits. Each one opens a pre-addressed email — no account, no form, no waiting on a portal."
-            : "Choose the route that fits. Direct contact details will be published here once the mailbox is confirmed operational."
-        }
+        standfirst="THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions."
       />
 
       <div className="shell page-section">
@@ -43,9 +39,7 @@ export default function EnquirePage() {
                 {mailto(pathway.subject, pathway.body) ? (
                   <a className="arrow-link" href={mailto(pathway.subject, pathway.body) as string}>
                     <span>{pathway.cta}</span>
-                    <span className="arrow-link__glyph" aria-hidden="true">
-                      →
-                    </span>
+                    <span className="arrow-link__glyph" aria-hidden="true">ﬁ</span>
                   </a>
                 ) : (
                   <p className="pathway__intro" style={{ margin: 0 }}>
@@ -71,7 +65,9 @@ export default function EnquirePage() {
               {site.email}
             </a>
           ) : (
-            <p className="contact-block__email" style={{ fontSize: "1rem" }}>Contact email pending.</p>
+            <p className="contact-block__email" style={{ fontSize: "1rem" }}>
+              Contact email pending.
+            </p>
           )}
         </div>
       </div>

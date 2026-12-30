@@ -45,7 +45,7 @@
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --shell: 100rem; /* 1600px — editorial canvas ceiling */
   --section-y: clamp(3.5rem, 7vw, 6.5rem);
-  --measure: 68ch;
+  --measure: clamp(34ch, 50%, 90ch);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
 
 /**
- * Near-black footer: wordmark and tagline left; note, concise navigation and
- * contact routes right. Social links appear only once official URLs exist —
- * no invented profiles (Master Plan §3 and §10).
+ * Near-black footer: wordmark and tagline left; concise navigation and
+ * contact route right. Social links appear only once official URLs exist
+ * — no invented profiles (Master Plan A³ and A¹⁰).
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -51,7 +51,7 @@ export function SiteFooter() {
       </div>
 
       <div className="site-footer__legal">
-        © {year} {site.name} — {site.positioning.toLowerCase()}.
+        © {year} {site.name}. All published works are presented with available attribution, medium and provenance information. Planned commercial channel: registered partner art galleries and concept stores.
       </div>
     </footer>
   );

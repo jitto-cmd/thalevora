@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: `${site.name} — ${site.tagline}`,
   description:
-    "THALÉVORA is an independent international art house: selected artworks, artwork stories, artist profiles, certificate records and clear enquiry routes.",
+    "THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions. Our planned commercial channel is through registered partner art galleries and concept stores, with each work presented using clear attribution, medium and provenance information.",
   path: "/",
 });
 
@@ -51,7 +51,7 @@ export default function HomePage() {
             </h1>
             <p className="hero__work-title">{featuredArtwork.title}</p>
             <p className="hero__meta">
-              {[featuredArtwork.artist, featuredArtwork.year].filter(Boolean).join(" · ")}
+              {[featuredArtwork.artist, featuredArtwork.year].filter(Boolean).join(" A‑ ")}
             </p>
             <p className="hero__story">{featuredArtwork.story}</p>
             <div className="hero__cta">
@@ -63,14 +63,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 + 4 — Now hanging: spacious heading into a staggered three-work composition */}
+      {/* 3 + 4 — Selected works: staggered three-work composition */}
       <section className="now-hanging" aria-labelledby="now-hanging-title">
         <div className="shell section-head">
           <h2 className="section-head__title" id="now-hanging-title">
-            Now hanging
+            Selected works
           </h2>
           <p className="section-head__line">
-            Every work is hung on one eye line, as in a gallery.
+            A considered selection from the THALÉVORA catalogue.
           </p>
         </div>
 
@@ -130,10 +130,10 @@ export default function HomePage() {
           </div>
           <div>
             <h2 className="certificate-band__title" id="certificate-band-title">
-              Each edition can be checked
+              Published certificate records can be checked
             </h2>
             <p className="certificate-band__text">
-              Each certificate carries a unique reference corresponding to its physical print
+              Where a certificate has been issued, it carries a unique reference corresponding to its physical print
               and production record. Contact THALÉVORA to request a record check.
             </p>
             <div className="certificate-band__link">
@@ -145,3 +145,6 @@ export default function HomePage() {
     </>
   );
 }
+
+
+

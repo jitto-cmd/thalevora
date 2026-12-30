@@ -292,7 +292,7 @@
   color: var(--muted);
 }
 
-/* --- Now hanging / gallery ------------------------------------------------ */
+/* --- Selected works / catalogue ------------------------------------------------ */
 .now-hanging {
   background: var(--ivory);
   padding-bottom: 0;
@@ -694,6 +694,46 @@
   color: var(--gold-on-light);
 }
 
+.related-stories {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.related-stories__title {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.related-stories__list {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.related-stories__list li {
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.related-stories__list a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.related-stories__list a:hover {
+  color: var(--gold-on-light);
+}
+
+.related-stories__list span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
 /* --- Works index ---------------------------------------------------------- */
 .works-grid {
   display: grid;
@@ -749,7 +789,7 @@
 
 .facts__row {
   display: grid;
-  grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(7.5rem, 7.5rem) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--rule);
@@ -834,8 +874,28 @@
   color: var(--muted);
 }
 
+/* --- Article layout (restrained two-column introduction) ---------------- */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Keep the author/date meta visually separated from the standfirst. */
+.article-intro .article__meta {
+  margin-top: 1.5rem;
+}
+
 .article__body {
   margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: var(--measure);
 }
 
 .article__foot {
@@ -1145,6 +1205,16 @@
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--rule);
+  /* Two-column editorial layout on desktop; collapses to one column on narrow screens. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (max-width: 900px) {
+  .story-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .story-index__item {
@@ -1190,6 +1260,21 @@
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   color: var(--muted);
+}
+
+/* The featured story gets greater visual prominence: a larger display title. */
+.story-index__item--featured .story-index__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+
+/* Story thumbnails reuse the existing approved artwork assets. */
+.story-index__thumb {
+  display: block;
+  max-height: 9rem;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 1rem;
 }
 
 /* --- Content status safeguard --------------------------------------------- */

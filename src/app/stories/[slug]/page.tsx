@@ -57,6 +57,12 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         artwork !== undefined && isPublicArtwork(artwork),
     );
 
+  // Other published stories (all but the current one), for the subtle
+  // related-stories section near the end.
+  const otherStories = stories.filter(
+    (s) => s.slug !== story.slug && s.contentStatus === "approved",
+  );
+
   const jsonLd = articleJsonLd(story);
 
   return (
@@ -67,16 +73,6 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       ) : null}
-
-      <header className="shell page-head">
-        <p className="eyebrow page-head__eyebrow">{story.pillar}</p>
-        <h1 className="page-head__title">{story.title}</h1>
-        <p className="page-head__standfirst">{story.standfirst}</p>
-        <p className="article__meta" style={{ marginTop: "1.5rem" }}>
-          <span>{story.author}</span>
-          <span>{formatDate(story.date)}</span>
-        </p>
-      </header>
 
       <div className="shell page-section">
         <StatusNotice status={story.contentStatus} />
@@ -95,8 +91,19 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           </figure>
         ) : null}
 
-        <div className="article__body">
-          <StoryBody blocks={story.blocks} />
+        <div className="article-layout">
+          <div className="article-intro">
+            <p className="eyebrow page-head__eyebrow">{story.pillar}</p>
+            <h1 className="page-head__title">{story.title}</h1>
+            <p className="page-head__standfirst">{story.standfirst}</p>
+            <p className="article__meta">
+              <span>{story.author}</span>
+              <span>{formatDate(story.date)}</span>
+            </p>
+          </div>
+          <div className="article__body">
+            <StoryBody blocks={story.blocks} />
+          </div>
         </div>
 
         {story.sources.length > 0 ? (
@@ -113,6 +120,22 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
                 </li>
               ))}
             </ol>
+          </section>
+        ) : null}
+
+        {otherStories.length > 0 ? (
+          <section className="related-stories" aria-labelledby="related-stories-title">
+            <h2 className="related-stories__title" id="related-stories-title">
+              Other stories
+            </h2>
+            <ul className="related-stories__list">
+              {otherStories.map((other) => (
+                <li key={other.slug}>
+                  <Link href={`/stories/${other.slug}/`}>{other.title}</Link>
+                  <span>{formatDate(other.date)}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         ) : null}
 

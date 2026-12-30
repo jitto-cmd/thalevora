@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <div className="prose">
           <h2>Who is responsible</h2>
           <p>
-            THALÉVORA is an independent international art house.{" "}
+            THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions.{" "}
             {site.email ? (
               <>Questions about this notice can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</>
             ) : (

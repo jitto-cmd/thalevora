@@ -17,6 +17,8 @@ const organizationJsonLd = {
   description: site.positioningLong,
   ...(site.email ? { email: site.email } : {}),
 };
+// Schema.org Organization structured data: reflects THALÉVORA as a brand/creative imprint,
+// not as an incorporated company or registered gallery. No falsely imputed legal status.
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

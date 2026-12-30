@@ -4,7 +4,7 @@
     {
       "slug": "introducing-thalevora",
       "title": "Introducing THALÉVORA: A World of Art. A World of Stories.",
-      "standfirst": "THALÉVORA is an independent international art house built on a simple belief: discovering, curating and sharing art should feel considered, transparent and human.",
+      "standfirst": "THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions.",
       "pillar": "THALÉVORA journal",
       "author": "THALÉVORA",
       "date": "2026-12-28",
@@ -12,10 +12,22 @@
       "leadImage": null,
       "relatedArtworks": [],
       "blocks": [
-        { "kind": "p", "text": "THALÉVORA opens with a short catalogue rather than a long one. We would rather show a handful of works we can speak about honestly — where they come from, how they were made and what they are — than fill a gallery with claims we cannot support." },
-        { "kind": "h2", "text": "What the name stands for" },
-        { "kind": "p", "text": "THALÉVORA is presented as an independent international art house: a small, considered house for discovering, curating and sharing distinctive artworks, and for connecting artists with collectors and with people who simply enjoy looking." },
-        { "kind": "p", "text": "Four words carry the work:" },
+        {
+          "kind": "p",
+          "text": "THALÉVORA opens with a short catalogue rather than a long one. We would rather show a handful of works we can speak about honestly — where they come from, how they were made and what they are — than fill the catalogue with claims we cannot support."
+        },
+        {
+          "kind": "h2",
+          "text": "What the name stands for"
+        },
+        {
+          "kind": "p",
+          "text": "THALÉVORA is presented as an early-stage curatorial imprint for selected works by independent artists and thoughtfully documented editions."
+        },
+        {
+          "kind": "p",
+          "text": "Four words carry the work:"
+        },
         {
           "kind": "ul",
           "items": [
@@ -25,11 +37,26 @@
             "Collect — making it straightforward to ask for a work, without accounts, pressure or artificial scarcity."
           ]
         },
-        { "kind": "h2", "text": "How we describe art" },
-        { "kind": "p", "text": "Accuracy comes before prestige language. Each work is published with whatever is genuinely known. Where a detail such as dimensions, edition status or production method has not been recorded, the page leaves it out rather than guessing." },
-        { "kind": "p", "text": "Where a work's production method has been recorded — for example digital tools, or AI assistance under human direction — it is stated on that work's own page. Where a certificate records a print, we explain exactly what the certificate does and does not confirm." },
-        { "kind": "p", "text": "We do not invent exhibitions, awards, partnerships, provenance or edition sizes. We do not present an art-house brand as a legally registered company unless and until it is registered." },
-        { "kind": "h2", "text": "What you will find here" },
+        {
+          "kind": "h2",
+          "text": "How we describe art"
+        },
+        {
+          "kind": "p",
+          "text": "Accuracy comes before prestige language. Each work is published with whatever is genuinely known. Where a detail such as dimensions, edition status or production method has not been recorded, the page leaves it out rather than guessing."
+        },
+        {
+          "kind": "p",
+          "text": "Where a work's production method has been recorded — for example digital tools, or AI assistance under human direction — it is stated on that work's own page. Where a certificate records a print, we explain exactly what the certificate does and does not confirm."
+        },
+        {
+          "kind": "p",
+          "text": "We do not invent exhibitions, awards, partnerships, provenance or edition sizes. We do not present an art-house brand as a legally registered company unless and until it is registered."
+        },
+        {
+          "kind": "h2",
+          "text": "What you will find here"
+        },
         {
           "kind": "ul",
           "items": [
@@ -40,8 +67,14 @@
             "Enquire — clear routes for acquiring a work, sourcing art for a space, or submitting your own."
           ]
         },
-        { "kind": "p", "text": "This is version one: a small, deliberately edited site. It will grow only as fast as the work and the writing can be properly checked and approved." },
-        { "kind": "note", "text": "THALÉVORA is an independent art-house brand. It is not presented as an incorporated or registered company unless and until it is legally registered." }
+        {
+          "kind": "p",
+          "text": "This is version one: a small, deliberately edited site. It will grow only as fast as the work and the writing can be properly checked and approved."
+        },
+        {
+          "kind": "note",
+          "text": "THALÉVORA is an independent art-house brand. It is not presented as an incorporated or registered company unless and until it is legally registered."
+        }
       ],
       "sources": []
     },
@@ -54,24 +87,68 @@
       "date": "2026-12-28",
       "contentStatus": "approved",
       "leadImage": null,
-      "relatedArtworks": ["the-pearl-legacy"],
+      "relatedArtworks": [
+        "the-pearl-legacy"
+      ],
       "blocks": [
-        { "kind": "h2", "text": "An economy drawn from the sea" },
-        { "kind": "p", "text": "For centuries the waters around Bahrain yielded natural pearls, and the trade that grew around them shaped the island's settlements, its merchants and its buildings. In 2012 UNESCO inscribed Pearling, Testimony of an Island Economy on the World Heritage List under criterion (iii). The serial property covers three oyster beds in the northern waters of Bahrain together with a stretch of the historic fabric of Muharraq." },
-        { "kind": "h2", "text": "Muharraq's built memory" },
-        { "kind": "p", "text": "The urban part of that inscription takes in courtyard houses, wind-towered merchant houses and the workshops of the trade: coral-stone walls, shaded courtyards, patterned screens, and the vertical accent of a wind tower catching air off the sea. That vocabulary — arches, courtyards, lattice, low evening light — is the one most often borrowed by artists working from Bahrain." },
-        { "kind": "h2", "text": "The fort by the shore" },
-        { "kind": "p", "text": "Qal'at al-Bahrain, the ancient harbour and capital of Dilmun, stands on the northern coast and has been on the World Heritage List since 2005. Excavation there has revealed layers of occupation stretching back thousands of years. It is a genuinely significant archaeological site, and it is also simply part of the island's scenery: a stone mass set against water and sky." },
-        { "kind": "h2", "text": "Where interpretation starts" },
-        { "kind": "note", "text": "The following section is artistic interpretation, not historical record." },
-        { "kind": "p", "text": "A work such as The Pearl Legacy borrows this vocabulary — the shell and the pearl, the dhow, the fort, gold light on water — and arranges it into something new. The arrangement, the palette and the cropping are the artist's decisions. They are not a claim about any specific place, event or period." },
-        { "kind": "p", "text": "The distinction matters to us. Cultural references inside an artwork are read as references. Facts about Bahrain — dates, sites, inscriptions — are stated only where they can be checked, and are listed in the sources below." },
-        { "kind": "h2", "text": "Reading the work afterwards" },
-        { "kind": "p", "text": "Once the facts are set aside, what remains is simpler: a palette borrowed from sunset over the Gulf, a composition built from torn and layered surfaces, and a subject that treats pearling as memory rather than merchandise. That is a reading rather than a proof — which is roughly how we would like art to be discussed." }
+        {
+          "kind": "h2",
+          "text": "An economy drawn from the sea"
+        },
+        {
+          "kind": "p",
+          "text": "For centuries the waters around Bahrain yielded natural pearls, and the trade that grew around them shaped the island's settlements, its merchants and its buildings. In 2012 UNESCO inscribed Pearling, Testimony of an Island Economy on the World Heritage List under criterion (iii). The serial property covers three oyster beds in the northern waters of Bahrain together with a stretch of the historic fabric of Muharraq."
+        },
+        {
+          "kind": "h2",
+          "text": "Muharraq's built memory"
+        },
+        {
+          "kind": "p",
+          "text": "The urban part of that inscription takes in courtyard houses, wind-towered merchant houses and the workshops of the trade: coral-stone walls, shaded courtyards, patterned screens, and the vertical accent of a wind tower catching air off the sea. That vocabulary — arches, courtyards, lattice and low evening light — offers a visual language that artists working from Bahrain may interpret in different ways."
+        },
+        {
+          "kind": "h2",
+          "text": "The fort by the shore"
+        },
+        {
+          "kind": "p",
+          "text": "Qal'at al-Bahrain, the ancient harbour and capital of Dilmun, stands on the northern coast and has been on the World Heritage List since 2005. Excavation there has revealed layers of occupation stretching back thousands of years. It is a genuinely significant archaeological site, and it is also simply part of the island's scenery: a stone mass set against water and sky."
+        },
+        {
+          "kind": "h2",
+          "text": "Where interpretation starts"
+        },
+        {
+          "kind": "note",
+          "text": "The following section is artistic interpretation, not historical record."
+        },
+        {
+          "kind": "p",
+          "text": "A work such as The Pearl Legacy borrows this vocabulary — the shell and the pearl, the dhow, the fort, gold light on water — and arranges it into something new. The arrangement, the palette and the cropping are the artist's decisions. They are not a claim about any specific place, event or period."
+        },
+        {
+          "kind": "p",
+          "text": "The distinction matters to us. Cultural references inside an artwork are read as references. Facts about Bahrain — dates, sites, inscriptions — are stated only where they can be checked, and are listed in the sources below."
+        },
+        {
+          "kind": "h2",
+          "text": "Reading the work afterwards"
+        },
+        {
+          "kind": "p",
+          "text": "Once the facts are set aside, what remains is simpler: a palette borrowed from sunset over the Gulf, a composition built from torn and layered surfaces, and a subject that treats pearling as memory rather than merchandise. That is a reading rather than a proof — which is roughly how we would like art to be discussed."
+        }
       ],
       "sources": [
-        { "label": "UNESCO World Heritage Centre — Pearling, Testimony of an Island Economy (ref. 1364, inscribed 2012)", "url": "https://whc.unesco.org/en/list/1364/" },
-        { "label": "UNESCO World Heritage Centre — Qal'at al-Bahrain: Ancient Harbour and Capital of Dilmun (ref. 1192, inscribed 2005)", "url": "https://whc.unesco.org/en/list/1192/" }
+        {
+          "label": "UNESCO World Heritage Centre — Pearling, Testimony of an Island Economy (ref. 1364, inscribed 2012)",
+          "url": "https://whc.unesco.org/en/list/1364/"
+        },
+        {
+          "label": "UNESCO World Heritage Centre — Qal'at al-Bahrain: Ancient Harbour and Capital of Dilmun (ref. 1192, inscribed 2005)",
+          "url": "https://whc.unesco.org/en/list/1192/"
+        }
       ]
     },
     {
@@ -85,9 +162,18 @@
       "leadImage": null,
       "relatedArtworks": [],
       "blocks": [
-        { "kind": "h2", "text": "What a certificate is for" },
-        { "kind": "p", "text": "A certificate ties one physical print to one record: which work it reproduces, how it was produced, and what edition status applies. Its usefulness is that the record can be looked up again — by you, by us, or by whoever owns the piece next." },
-        { "kind": "h2", "text": "Reading the identifiers" },
+        {
+          "kind": "h2",
+          "text": "What a certificate is for"
+        },
+        {
+          "kind": "p",
+          "text": "A certificate ties one physical print to one record: which work it reproduces, how it was produced, and what edition status applies. Its usefulness is that the record can be looked up again — by you, by us, or by whoever owns the piece next."
+        },
+        {
+          "kind": "h2",
+          "text": "Reading the identifiers"
+        },
         {
           "kind": "ul",
           "items": [
@@ -97,7 +183,10 @@
             "Recorded details — medium, dimensions, edition status and issue date appear only where they were actually recorded."
           ]
         },
-        { "kind": "h2", "text": "What a certificate does not prove" },
+        {
+          "kind": "h2",
+          "text": "What a certificate does not prove"
+        },
         {
           "kind": "ul",
           "items": [
@@ -107,10 +196,23 @@
             "It does not fix an edition size, unless that size was separately committed and recorded."
           ]
         },
-        { "kind": "h2", "text": "Requesting a record check" },
-        { "kind": "p", "text": "THALÉVORA maintains a reference record for certificates it issues. To request a record check, provide the certificate ID and the artwork reference. A successful match confirms that the details correspond to a record held by THALÉVORA." },
-        { "kind": "p", "text": "The public lookup on our Certificates page runs against that same published register. It confirms that a matching record exists in the register. It is not a cryptographic authentication system, and it does not independently prove copyright ownership." },
-        { "kind": "link", "href": "/certificates/", "text": "Go to certificate verification" }
+        {
+          "kind": "h2",
+          "text": "Requesting a record check"
+        },
+        {
+          "kind": "p",
+          "text": "THALÉVORA maintains a reference record for certificates it issues. To request a record check, provide the certificate ID and the artwork reference. A successful match confirms that the details correspond to a record held by THALÉVORA."
+        },
+        {
+          "kind": "p",
+          "text": "The public lookup on our Certificates page runs against that same published register. It confirms that a matching record exists in the register. It is not a cryptographic authentication system, and it does not independently prove copyright ownership."
+        },
+        {
+          "kind": "link",
+          "href": "/certificates/",
+          "text": "Go to certificate verification"
+        }
       ],
       "sources": []
     }
