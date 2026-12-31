@@ -1134,7 +1134,7 @@
 
 .pathway {
   display: grid;
-  grid-template-columns: minmax(0, 15ch) minmax(0, 40ch) minmax(0, 12ch);
+  grid-template-columns: minmax(0, 18ch) minmax(0, 1fr) minmax(0, 24ch);
   gap: clamp(1rem, 3vw, 3rem);
   align-items: start;
   padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
@@ -1334,3 +1334,19 @@
   flex-wrap: wrap;
   gap: 1.25rem 2rem;
 }
+.work-detail__detail-image {
+  width: 100%;
+  max-width: 56rem;
+  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+}
+.work-detail__detail-image img {
+  width: 100%;
+  height: auto;
+  max-height: 40rem;
+  object-fit: contain;
+  background: var(--mat);
+  border: 1px solid rgba(23, 23, 22, 0.07);
+}
+

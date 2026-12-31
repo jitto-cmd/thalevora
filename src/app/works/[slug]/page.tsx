@@ -71,7 +71,15 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
         <p className="eyebrow page-head__eyebrow">{artwork.collection ?? "Selected work"}</p>
         <h1 className="work-detail__title">{artwork.title}</h1>
         <p className="work-detail__byline">
-          {[artwork.artist, artwork.year].filter(Boolean).join(" · ")}
+          <a
+            className="work-detail__artist"
+            href="/artists/j-veyra/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {artwork.artist}
+          </a>
+          {artwork.year ? ` · ${artwork.year}` : ""}
         </p>
       </div>
 
@@ -85,6 +93,14 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
                 height={artwork.image.height}
                 alt={artwork.image.alt}
                 fetchPriority="high"
+                decoding="async"
+              />
+              <img
+                src={artwork.image.src}
+                width={artwork.image.width}
+                height={artwork.image.height}
+                alt={`Detail of ${artwork.title} by ${artwork.artist}, showing layered abstract forms in warm gold, earthy rust and deep teal.`}
+                className="work-detail__detail-image"
                 decoding="async"
               />
             </div>

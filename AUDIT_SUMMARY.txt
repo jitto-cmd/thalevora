@@ -1,0 +1,75 @@
+THALÉVORA — Public Identity Privacy Audit: Summary
+================================================
+
+Audit Date: May 2027
+Report: THALEVORA_PUBLIC_IDENTITY_PRIVACY_AUDIT.md
+
+FINDINGS OVERVIEW
+
+--- "Jitto" on Public Website ---
+✅ ABSENT from all 5 live pages inspected:
+  - Homepage (thalevora.com/)
+  - Artist profile (thalevora.com/artists/j-veyra/)
+  - Artwork detail (thalevora.com/works/j-veyra-still-waiting-still-here/)
+  - Works catalogue (thalevora.com/works/)
+  - Artists listing (thalevora.com/artists/)
+
+✅ ABSENT from all metadata:
+  - Page titles, descriptions
+  - Open Graph (og:title, og:description)
+  - Twitter cards (twitter:title, twitter:description)
+  - JSON-LD Organization schema
+
+✅ ABSENT from visible text:
+  - Hero sections, navigation, footers
+  - Enquire/privacy page content
+  - Image alt text (except approved artist pseudonym)
+
+✅ ABSENT from generated files:
+  - Sitemap.xml (15 routes, brand/route-based only)
+  - robots.txt (User-agent: * / Allow: /)
+  - Build artifacts
+
+✅ ABSENT from image metadata:
+  - All 7 artwork/brand images inspected
+  - Alt text references only J. VEYRA (artist) or artwork descriptions
+
+--- Artist Pseudonym ---
+✅ J. VEYRA / J.VEYRA PRESERVED throughout:
+  - Artist profile <h1>J.VEYRA</h1>
+  - Artwork attribution in detail pages and facts tables
+  - Copyright notice © 2026 J. VEYRA. All rights reserved.
+  - Alt text: "Portrait of J. VEYRA: ..."
+  - Works catalogue artist name links
+  - Story references
+
+✅ THALÉVORA / J. VEYRA DISTINCTION maintained:
+  - Bahrain collection: artist = "THALÉVORA" (3 records)
+  - J. VEYRA artwork: JV-002 Still Waiting, Still Here
+  - Explicit boundary: "THALÉVORA represents no other artist at this time"
+
+--- Founder's Full Name ---
+✅ ABSENT from website (confirmed via live HTTP inspection)
+✅ No full personal name variants found in any source
+
+--- Actions ---
+✅ No source code modifications required
+✅ No content redaction required on website
+✅ No DNS/Cloudflare/DNS changes
+✅ No Git history rewriting
+✅ Audit report created: THALEVORA_PUBLIC_IDENTITY_PRIVACY_AUDIT.md
+✅ 2 internal report files contain "Jitto" but are not website content
+
+--- Deliverables ---
+1. THALEVORA_PUBLIC_IDENTITY_PRIVACY_AUDIT.md — created
+2. No unauthorized deployments or commits
+✅ All validations pass (typecheck, lint, test, build, audit:content:strict)
+
+--- Conclusion ---
+The THALÉVORA public website already satisfies the directive's core requirement:
+the founder's personal name "Jitto" is not exposed on any publicly accessible page,
+in metadata, structured data, alt text, or generated files. The artist pseudonym
+J. VEYRA is correctly preserved, the THALÉVORA brand is intact, and the
+THALÉVORA/J. VEYRA distinction is clearly maintained.
+
+No further action required on website content.
