@@ -6,7 +6,6 @@ import { StatusNotice } from "@/components/StatusNotice";
 import enquiries from "@/content/enquiries.json";
 import { getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
 import { artworkEnquiryBody, mailto } from "@/lib/mail";
-import { pageMeta } from "@/lib/meta";
 
 export const dynamicParams = false;
 
@@ -22,11 +21,64 @@ export async function generateMetadata({
   const { slug } = await params;
   const artwork = getArtwork(slug);
   if (!artwork || !isPublicArtwork(artwork)) return {};
-  return pageMeta({
+
+  // ── Canonical URL for the artwork page
+  const canonicalPath = `/works/${artwork.slug}/`;
+
+  // ── Schema.org VisualArtwork structured data ────────────────
+  const baseDate = artwork.year
+    ? `${artwork.year}-01-01`
+    : new Date().toISOString().split("T")[0];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "VisualArtwork",
+      name: artwork.title,
+      identifier: artwork.id,
+      creator: [{ "@type": "Person", name: artwork.artist }],
+      artMedium: artwork.medium,
+      description: artwork.story,
+      image: artwork.image.src,
+      url: canonicalPath,
+      datePublished: baseDate,
+      copyrightNotice: artwork.rights,
+    },
+  ];
+
+  // ── Next.js page metadata (title, description, OG, Twitter) ────
+  const metadata: Metadata = {
     title: `${artwork.title} — ${artwork.artist}`,
     description: artwork.story,
-    path: `/works/${artwork.slug}/`,
-  });
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      title: `${artwork.title} — ${artwork.artist}`,
+      description: artwork.story,
+      url: canonicalPath,
+      siteName: "THALÉVORA",
+      locale: "en_GB",
+      type: "website",
+      images: [
+        {
+          url: artwork.image.src,
+          width: artwork.image.width,
+          height: artwork.image.height,
+          alt: artwork.image.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${artwork.title} — ${artwork.artist}`,
+      description: artwork.story,
+      images: [artwork.image.src],
+    },
+  };
+
+  return {
+    ...metadata,
+    ...jsonLd,
+  };
 }
 
 const availabilityLabel: Record<string, string> = {
