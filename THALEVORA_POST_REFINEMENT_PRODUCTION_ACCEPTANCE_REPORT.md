@@ -198,7 +198,7 @@ single customer-facing route whose deliverability cannot be guaranteed.
 
 | Item | Required decision | Current published state |
 |------|-------------------|------------------------|
-| **Canonical domain** | Formally confirm `https://thalevora.com` as the primary address (www already 301s to apex) | Configured consistently: canonical URLs, sitemap (16 routes), OG and robots all use `https://thalevora.com`; formal confirmation still pending |
+| **Canonical domain** | ~~Formally confirm `https://thalevora.com` as the primary address~~ **CONFIRMED by founder, 31 Dec 2026 — see Directive closure** | Configured consistently: canonical URLs, sitemap (16 routes), OG and robots all use `https://thalevora.com`; www 301s to apex |
 | **Contact mailbox** | Confirm `hello@thalevora.com` is operational and monitored | Published on all enquiry routes — **confirm before driving commercial traffic** |
 | **Instagram** | Provide official profile URL | Not published (correctly withheld) |
 | **Facebook** | Provide official profile URL | Not published (correctly withheld) |
@@ -206,9 +206,9 @@ single customer-facing route whose deliverability cannot be guaranteed.
 Carried, non-blocking (unchanged): certificate TH-COA-0001 issuance reconciliation — the
 public register honestly shows *0 published records* with a working record-check route.
 
-**Upgrade path to Classification A:** founder confirms the mailbox is operational and
-records the canonical-domain decision (social URLs remain optional; they correctly stay
-unpublished until supplied).
+**Upgrade path to Classification A:** founder confirms the mailbox is operational (the one
+remaining open decision — see Directive closure). Canonical domain is now confirmed;
+social URLs remain optional and correctly unpublished until supplied.
 
 ## 10. Final production acceptance classification
 
@@ -231,4 +231,25 @@ site operation.
 `success` ✅ · live markers 18/18 ✅ · functional 46/46 ✅ · responsive metrics
 zero findings ✅ · HTTPS matrix 4/4 ✅.
 
-*Report prepared 31 December 2026. Awaiting founder approval before any further changes.*
+---
+
+## Directive closure — founder approval
+
+**Approved by:** Founder · **Date:** 31 December 2026
+**Approved classification:** **B — DEPLOYED, MINOR BLOCKERS** (confirmed)
+**Approved report:** `THALEVORA_POST_REFINEMENT_PRODUCTION_ACCEPTANCE_REPORT.md` @ commit `4be2469`
+**Evidence preserved:** `evidence/post-refinement/` (55 screenshots, same commit)
+
+| # | Founder decision | Recorded state |
+|---|------------------|----------------|
+| 1 | Canonical domain confirmed: `https://thalevora.com` | ✅ Decision final; already consistent across canonical URLs, sitemap, OG and robots |
+| 2 | www redirects to the canonical domain | ✅ Confirmed in production: `https://www.thalevora.com/` → 301 → `https://thalevora.com/` |
+| 3 | No redesign or technical changes authorised under this directive | ✅ None made; verification-only directive honoured |
+| 4 | Instagram and Facebook remain unpublished until officially confirmed | ✅ No social links published anywhere on the live site |
+| 5 | Operational status of `hello@thalevora.com` must be independently confirmed | ⏳ **Open — business-side action**; all contact routes remain `mailto:` to this address until confirmed |
+
+This directive is **closed**. No further development will be undertaken without a separate
+founder-approved directive. Next business priority: commercial activation, gallery
+partnerships, collector enquiries and revenue generation.
+
+*Closure recorded 31 December 2026.*
