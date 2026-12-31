@@ -1,22 +1,37 @@
 import Link from "next/link";
 import type { Artwork } from "@/lib/types";
 
-/** Compact caption line: artist, then medium — or year — or an honest placeholder. */
+/** Compact caption line: medium -- or year -- or an honest placeholder. */
 export function artworkMeta(artwork: Artwork): string {
-  return [artwork.artist, artwork.medium ?? artwork.year ?? "Medium to be confirmed"]
+  return [artwork.medium ?? artwork.year ?? "Medium to be confirmed"]
     .filter(Boolean)
     .join(" · ");
 }
 
-interface ArtworkCardProps {
-  artwork: Artwork;
-  /** Hero/above-the-fold images load eagerly; everything else lazy-loads. */
-  priority?: boolean;
-  headingLevel?: "h2" | "h3";
+/** Artist name with clickable link to artist profile. */
+export function artistMeta(artwork: Artwork): React.ReactNode {
+  const slug = artwork.artist
+    .toLowerCase()
+    .replace('.', '')
+    .replace(/\s/g, '-');
+  return (
+    <a
+      className="work__artist"
+      href={`/artists/${slug}`}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {artwork.artist}
+    </a>
+  );
 }
 
 /** One work: framed image, title and caption. Artwork is the visual authority. */
-export function ArtworkCard({ artwork, priority = false, headingLevel = "h3" }: ArtworkCardProps) {
+export function ArtworkCard({ artwork, priority = false, headingLevel = "h3" }: {
+  artwork: Artwork;
+  priority?: boolean;
+  headingLevel?: "h2" | "h3";
+}) {
   const Heading = headingLevel;
 
   return (
@@ -32,7 +47,12 @@ export function ArtworkCard({ artwork, priority = false, headingLevel = "h3" }: 
         />
       </div>
       <Heading className="work__title">{artwork.title}</Heading>
-      <p className="work__meta">{artworkMeta(artwork)}</p>
+      <p className="work__meta">
+        {artworkMeta(artwork)}
+        <span className="work__artistContainer">
+          {artistMeta(artwork)}
+        </span>
+      </p>
     </Link>
   );
 }

@@ -45,7 +45,9 @@ export function isPublicArtwork(artwork: Artwork): boolean {
 export const publicArtworks: Artwork[] = artworks.filter(isPublicArtwork);
 
 export function artworksByArtist(artistName: string): Artwork[] {
-  return publicArtworks.filter((a) => a.artist === artistName);
+  return publicArtworks.filter((a) =>
+    a.artist.toLowerCase() === artistName.toLowerCase()
+  );
 }
 
 export function relatedArtworks(artwork: Artwork, limit = 3): Artwork[] {
