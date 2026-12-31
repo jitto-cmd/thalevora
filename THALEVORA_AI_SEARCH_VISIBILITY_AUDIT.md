@@ -556,9 +556,9 @@ Footer legal: "All published works are presented with available attribution, med
 
 All findings in this audit are derived from:
 
-1. **Live website inspection** — HTTP responses from `https://jitto-cmd.github.io/thalevora/` and `https://thalevora.com/` (May 2027)
-2. **Sitemap.xml inspection** — `https://thalevora.com/sitemap.xml` (May 2027)
-3. **robots.txt inspection** — Both domain variants (May 2027)
+1. **Live website inspection** — HTTP responses from `https://jitto-cmd.github.io/thalevora/` and `https://thalevora.com/` (31 December 2026)
+2. **Sitemap.xml inspection** — `https://thalevora.com/sitemap.xml` (31 December 2026)
+3. **robots.txt inspection** — Both domain variants (31 December 2026)
 4. **Source code review** — `src/` directory, `src/content/` JSON records, Next.js App Router pages
 5. **Automated validation results** — `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run audit:content:strict` (all pass, exit 0)
 6. **Live page content analysis** — HTML source and structured data extracted via `powershell Invoke-WebRequest`

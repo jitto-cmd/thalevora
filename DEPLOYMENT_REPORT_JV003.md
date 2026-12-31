@@ -4,7 +4,8 @@
 
 **Artwork:** JV-003 — The Beauty of Having Lived  
 **Artist:** J. VEYRA  
-**URL:** `https://jitto-cmd.github.io/thalevora/works/j-veyra-the-beauty-of-having-lived/`  
+**URL (canonical, per site.json):** `https://thalevora.com/works/j-veyra-the-beauty-of-having-lived/`
+**Actual deployment URL:** `https://jitto-cmd.github.io/thalevora/works/j-veyra-the-beauty-of-having-lived/` (GitHub Pages)  
 **Commit:** `c414e6abcc07c251413909b4536a7cf9736e1b38`  
 **Deployment:** GitHub Pages — successful  
 
@@ -123,7 +124,8 @@ No artwork titles, attributions, or descriptions were modified.
 
 ## Final Verification
 
-- ✅ Live artwork URL renders correctly: `https://jitto-cmd.github.io/thalevora/works/j-veyra-the-beauty-of-having-lived/`
+- ✅ Live artwork URL renders correctly (canonical): `https://thalevora.com/works/j-veyra-the-beauty-of-having-lived/`
+- ✅ Actual GitHub Pages deployment: `https://jitto-cmd.github.io/thalevora/works/j-veyra-the-beauty-of-having-lived/`
 - ✅ Both artwork images load without distortion
 - ✅ No squeezed text or horizontal overflow
 - ✅ Consistent typography and spacing with existing artwork pages
@@ -137,6 +139,6 @@ No artwork titles, attributions, or descriptions were modified.
 **Publication is complete.** The JV-003 artwork "The Beauty of Having Lived" is now live on the THALÉVORA website with all required content, images, metadata, and validations passed.
 
 ---
-*Report generated: May 2027*  
+*Report generated: 31 December 2026*  
 *Commit: c414e6abcc07c251413909b4536a7cf9736e1b38*  
 *Deployment: GitHub Pages successful*

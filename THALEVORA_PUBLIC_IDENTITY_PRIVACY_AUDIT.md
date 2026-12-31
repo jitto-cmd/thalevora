@@ -507,6 +507,6 @@ The approved artist pseudonym `J. VEYRA` / `J.VEYRA` is correctly maintained acr
 | Create audit report | ✅ `THALEVORA_PUBLIC_IDENTITY_PRIVACY_AUDIT.md` created |
 
 ---
-*Audit performed: May 2027*
+*Audit performed: 31 December 2026*
 *Report: THALEVORA_PUBLIC_IDENTITY_PRIVACY_AUDIT.md*
 *Findings: "Jitto" absent from all public website content; artist pseudonym J. VEYRA preserved; brand THALÉVORA intact.*

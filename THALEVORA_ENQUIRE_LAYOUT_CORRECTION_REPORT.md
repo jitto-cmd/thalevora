@@ -181,6 +181,6 @@ The Enquire page layout correction is **complete and verified**. The sole change
 
 ---
 
-*Correction applied: May 2027*
+*Correction applied: 31 December 2026*
 *Report: THALEVORA_ENQUIRE_LAYOUT_CORRECTION_REPORT.md*
 *Change: 1 file, 1 replacement (CSS grid template)*
