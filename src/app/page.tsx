@@ -51,7 +51,7 @@ export default function HomePage() {
             </h1>
             <p className="hero__work-title">{featuredArtwork.title}</p>
             <p className="hero__meta">
-              {[featuredArtwork.artist, featuredArtwork.year].filter(Boolean).join(" A‑ ")}
+              {[featuredArtwork.artist, featuredArtwork.year].filter(Boolean).join(" · ")}
             </p>
             <p className="hero__story">{featuredArtwork.story}</p>
             <div className="hero__cta">

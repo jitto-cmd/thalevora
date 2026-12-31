@@ -6,6 +6,7 @@ import { StatusNotice } from "@/components/StatusNotice";
 import enquiries from "@/content/enquiries.json";
 import { getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
 import { artworkEnquiryBody, mailto } from "@/lib/mail";
+import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -24,6 +25,12 @@ export async function generateMetadata({
 
   // ── Canonical URL for the artwork page
   const canonicalPath = `/works/${artwork.slug}/`;
+
+  // House works credit THALÉVORA as the artist; the root layout title
+  // template already appends the brand, so skip the duplicate suffix
+  // ("X — THALÉVORA — THALÉVORA").
+  const pageTitle =
+    artwork.artist === site.name ? artwork.title : `${artwork.title} — ${artwork.artist}`;
 
   // ── Schema.org VisualArtwork structured data ────────────────
   const baseDate = artwork.year
@@ -48,11 +55,11 @@ export async function generateMetadata({
 
   // ── Next.js page metadata (title, description, OG, Twitter) ────
   const metadata: Metadata = {
-    title: `${artwork.title} — ${artwork.artist}`,
+    title: pageTitle,
     description: artwork.story,
     alternates: { canonical: canonicalPath },
     openGraph: {
-      title: `${artwork.title} — ${artwork.artist}`,
+      title: pageTitle,
       description: artwork.story,
       url: canonicalPath,
       siteName: "THALÉVORA",
@@ -69,7 +76,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${artwork.title} — ${artwork.artist}`,
+      title: pageTitle,
       description: artwork.story,
       images: [artwork.image.src],
     },

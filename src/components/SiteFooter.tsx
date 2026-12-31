@@ -26,9 +26,6 @@ export function SiteFooter() {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
-          </ul>
-
-          <ul className="site-footer__links">
             {site.instagram ? (
               <li>
                 <a href={site.instagram} rel="me noopener noreferrer" target="_blank">

@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   THALÃ‰VORA â€” layout, components and page styles
+   THALÉVORA — layout, components and page styles
    Composition follows the approved homepage mock-up: warm ivory navigation,
    deep teal hero, staggered gallery, split artist feature, certificate record
    band, near-black footer. Interface stays quieter than the artwork.
@@ -551,7 +551,7 @@
 }
 
 .site-footer__links li + li::before {
-  content: "Â·";
+  content: "·";
   margin-right: 0.75rem;
   color: var(--gold-on-dark);
 }
@@ -780,13 +780,25 @@
 }
 
 .work-detail__byline {
-  margin-top: 0.85rem;
+  margin-top: clamp(0.6rem, 1vw, 1rem);
   font-size: 0.95rem;
   color: var(--muted);
 }
 
+.work-detail__artist {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.1rem;
+  transition: color var(--speed) var(--ease);
+}
+
+.work-detail__artist:hover {
+  color: var(--gold-on-light);
+}
+
 .facts {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
   border-top: 1px solid var(--rule);
 }
 
@@ -809,7 +821,7 @@
 }
 
 .work-detail__story {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
   font-size: 1rem;
   line-height: 1.8;
   color: #33322e;
@@ -923,6 +935,13 @@
   border-top: 1px solid var(--rule);
 }
 
+.artist-card__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .artist-card__frame {
   background: var(--mat);
   padding: clamp(6px, 0.8vw, 12px);
@@ -967,7 +986,7 @@
 
 .artist-detail__aside {
   position: sticky;
-  top: 2rem;
+  top: clamp(2rem, 4vw, 3rem);
 }
 
 .artist-detail__name {
@@ -1024,6 +1043,11 @@
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+.certificate-layout__seal img {
+  width: 100%;
+  height: auto;
+}
+
 .lookup {
   background: var(--stone);
   padding: clamp(1.75rem, 4vw, 2.75rem);
@@ -1048,6 +1072,7 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  align-items: flex-end;
 }
 
 .lookup__field {
@@ -1055,6 +1080,7 @@
   flex-direction: column;
   gap: 0.45rem;
   flex: 1 1 15rem;
+  min-width: 0;
 }
 
 .lookup__label {
@@ -1134,7 +1160,7 @@
 
 .pathway {
   display: grid;
-  grid-template-columns: minmax(0, 18ch) minmax(0, 1fr) minmax(0, 24ch);
+  grid-template-columns: minmax(0, 18ch) minmax(0, 1fr) minmax(0, 28ch);
   gap: clamp(1rem, 3vw, 3rem);
   align-items: start;
   padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
@@ -1169,6 +1195,8 @@
    instead of forcing a horizontal scrollbar. */
 .pathway__action {
   min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 @media (max-width: 768px) {
@@ -1334,20 +1362,6 @@
   flex-wrap: wrap;
   gap: 1.25rem 2rem;
 }
-.work-detail__detail-image {
-  width: 100%;
-  max-width: 56rem;
-  margin: clamp(1.5rem, 3vw, 2rem) auto 0;
-  border-top: 1px solid var(--rule);
-  padding-top: clamp(1.5rem, 3vw, 2rem);
-}
-.work-detail__detail-image img {
-  width: 100%;
-  height: auto;
-  max-height: 40rem;
-  object-fit: contain;
-  background: var(--mat);
-  border: 1px solid rgba(23, 23, 22, 0.07);
-}
+/* No duplicate image CSS — single artwork image presentation */
 
 

@@ -93,6 +93,21 @@ by the founder in the *Final Correction and Website Publication Authorization*
 - `scripts/download-fonts.mjs` wrote per-weight file names that did not match
   the single variable files referenced in `tokens.css`; it now requests the
   `400..500` range and writes the names the stylesheet expects.
+- UI/UX refinement pass: footer contact links were a stranded second list and
+  now join the primary footer navigation in a single list; the footer
+  separator, an Enquire CTA arrow and a homepage hero separator displayed
+  double-encoded UTF-8 artefacts (`Â·`, `ﬁ`, `A‑`) and now render the
+  intended glyphs.
+- Enquire pathway labels could clip inside the action column; the column is
+  wider and wraps long labels, with all six CTAs verified complete from
+  375 px to 1440 px.
+- Artwork `<title>` duplicated the brand for house works
+  ("… — THALÉVORA — THALÉVORA"); the artist suffix is skipped when the
+  artist is THALÉVORA itself, so the layout template adds it once.
+- Removed the unused `.work-detail__detail-image` block left over from the
+  duplicate-image removal; artist thumbnails now use a fixed 4:5 frame,
+  certificate seal images scale to their container, and the certificate
+  lookup form aligns its fields to the button baseline.
 
 ### Open items (non-blocking)
 

@@ -39,7 +39,7 @@ export default function EnquirePage() {
                 {mailto(pathway.subject, pathway.body) ? (
                   <a className="arrow-link" href={mailto(pathway.subject, pathway.body) as string}>
                     <span>{pathway.cta}</span>
-                    <span className="arrow-link__glyph" aria-hidden="true">ﬁ</span>
+                    <span className="arrow-link__glyph" aria-hidden="true">→</span>
                   </a>
                 ) : (
                   <p className="pathway__intro" style={{ margin: 0 }}>
