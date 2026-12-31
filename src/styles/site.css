@@ -1,5 +1,5 @@
-/* ==========================================================================
-   THALÉVORA — layout, components and page styles
+﻿/* ==========================================================================
+   THALÃ‰VORA â€” layout, components and page styles
    Composition follows the approved homepage mock-up: warm ivory navigation,
    deep teal hero, staggered gallery, split artist feature, certificate record
    band, near-black footer. Interface stays quieter than the artwork.
@@ -551,7 +551,7 @@
 }
 
 .site-footer__links li + li::before {
-  content: "·";
+  content: "Â·";
   margin-right: 0.75rem;
   color: var(--gold-on-dark);
 }
@@ -1349,4 +1349,5 @@
   background: var(--mat);
   border: 1px solid rgba(23, 23, 22, 0.07);
 }
+
 

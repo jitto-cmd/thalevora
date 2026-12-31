@@ -95,14 +95,6 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
                 fetchPriority="high"
                 decoding="async"
               />
-              <img
-                src={artwork.image.src}
-                width={artwork.image.width}
-                height={artwork.image.height}
-                alt={`Detail of ${artwork.title} by ${artwork.artist}, showing layered abstract forms in warm gold, earthy rust and deep teal.`}
-                className="work-detail__detail-image"
-                decoding="async"
-              />
             </div>
             <a
               className="work-detail__zoom"
