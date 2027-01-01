@@ -1,17 +1,30 @@
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
+const description =
+  "How THALÉVORA handles information on this website: no forms, no accounts, no cookies and no analytics in version one.";
+
 export const metadata = pageMeta({
   title: "Privacy",
-  description:
-    "How THALÉVORA handles information on this website: no forms, no accounts, no cookies and no analytics in version one.",
+  description,
   path: "/privacy/",
 });
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Privacy", description, path: "/privacy/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Privacy", path: "/privacy/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Legal"
         title="Privacy notice"

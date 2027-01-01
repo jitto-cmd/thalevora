@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
+import { JsonLd } from "@/components/JsonLd";
 import { StatusNotice } from "@/components/StatusNotice";
 import { artists, artworksByArtist, getArtist } from "@/lib/content";
+import { breadcrumbJsonLd, personJsonLd, profilePageJsonLd } from "@/lib/jsonld";
 import { mailto } from "@/lib/mail";
 import { pageMeta } from "@/lib/meta";
 import enquiries from "@/content/enquiries.json";
@@ -38,7 +40,19 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const general = enquiries.pathways.find((p) => p.id === "general")!;
 
   return (
-    <div className="shell page-section" style={{ paddingTop: "var(--section-y)" }}>
+    <>
+      <JsonLd
+        data={[
+          personJsonLd(artist),
+          profilePageJsonLd(artist),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Artists", path: "/artists/" },
+            { name: artist.name, path: `/artists/${artist.slug}/` },
+          ]),
+        ]}
+      />
+      <div className="shell page-section" style={{ paddingTop: "var(--section-y)" }}>
       <div className="artist-detail">
         <aside className="artist-detail__aside">
           <div className="artist-card__frame">
@@ -126,6 +140,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           Enquire about a work
         </ArrowLink>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

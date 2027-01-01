@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { formatDate, getArtwork, isPublicArtwork, stories } from "@/lib/content";
 import type { Story } from "@/lib/types";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/meta";
+
+const description =
+  "Artwork stories, place and culture essays, artist conversations and practical collecting notes from THALÉVORA.";
 
 export const metadata = pageMeta({
   title: "Stories",
-  description:
-    "Artwork stories, place and culture essays, artist conversations and practical collecting notes from THALÉVORA.",
+  description,
   path: "/stories/",
 });
 
@@ -29,6 +33,15 @@ export default function StoriesPage() {
   const [featured, ...rest] = stories;
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Stories", description, path: "/stories/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Stories", path: "/stories/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Editorial"
         title="Stories"

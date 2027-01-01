@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SOCIAL_IMAGE } from "@/lib/meta";
+import { BRAND_DESCRIPTION, SOCIAL_IMAGE } from "@/lib/meta";
+import { webSiteJsonLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import "@/styles/site.css";
 import "@/styles/tokens.css";
@@ -20,13 +22,16 @@ const organizationJsonLd = {
 // Schema.org Organization structured data: reflects THALÉVORA as a brand/creative imprint,
 // not as an incorporated company or registered gallery. No falsely imputed legal status.
 
+// Organization + WebSite on every page (Global Search Visibility Programme §4).
+const siteJsonLd = [organizationJsonLd, webSiteJsonLd()];
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s — ${site.name}`,
   },
-  description: site.positioningLong,
+  description: BRAND_DESCRIPTION,
   applicationName: site.name,
   icons: {
     icon: "/favicon.ico",
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
     locale: "en_GB",
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
-    description: site.positioningLong,
+    description: BRAND_DESCRIPTION,
     images: [
       {
         url: SOCIAL_IMAGE.url,
@@ -50,7 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
-    description: site.positioningLong,
+    description: BRAND_DESCRIPTION,
     images: [SOCIAL_IMAGE.url],
   },
   robots: { index: true, follow: true },
@@ -76,10 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
 
         <a className="skip-link" href="#main-content">
           Skip to content

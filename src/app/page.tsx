@@ -1,14 +1,15 @@
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
 import { BrushRule } from "@/components/BrushRule";
+import { JsonLd } from "@/components/JsonLd";
 import { artists, homepageGallery, homepageHero } from "@/lib/content";
-import { pageMeta } from "@/lib/meta";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
+import { BRAND_DESCRIPTION, pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: `${site.name} — ${site.tagline}`,
-  description:
-    "THALÉVORA is an early-stage art brand developing a curated catalogue and editorial platform for selected works by independent artists and thoughtfully documented editions. Our planned commercial channel is through registered partner art galleries and concept stores, with each work presented using clear attribution, medium and provenance information.",
+  description: BRAND_DESCRIPTION,
   path: "/",
 });
 
@@ -19,6 +20,12 @@ const galleryWorks = homepageGallery;
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: `${site.name} — ${site.tagline}`, description: BRAND_DESCRIPTION, path: "/" }),
+          breadcrumbJsonLd([{ name: "Home", path: "/" }]),
+        ]}
+      />
       {/* 2 — Hero: deep teal field, featured artwork left, restrained type right */}
       <section className="hero on-dark" aria-labelledby="hero-title">
         <div className="hero__inner">

@@ -1,18 +1,31 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { artists } from "@/lib/content";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/meta";
+
+const description =
+  "Artists shown by THALÉVORA, with permission and approved profiles. J.VEYRA is the founder's artistic identity.";
 
 export const metadata = pageMeta({
   title: "Artists",
-  description:
-    "Artists shown by THALÉVORA, with permission and approved profiles. J.VEYRA is the founder's artistic identity.",
+  description,
   path: "/artists/",
 });
 
 export default function ArtistsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Artists", description, path: "/artists/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Artists", path: "/artists/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Artists"
         title="Artists"

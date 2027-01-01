@@ -1,20 +1,33 @@
 import { CertificateLookup } from "@/components/CertificateLookup";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { certificateRegistry } from "@/lib/content";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { mailto } from "@/lib/mail";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
+const description =
+  "What a THALÉVORA certificate records, how to read the identifiers, what it does not prove, and how to request a record check.";
+
 export const metadata = pageMeta({
   title: "Certificates",
-  description:
-    "What a THALÉVORA certificate records, how to read the identifiers, what it does not prove, and how to request a record check.",
+  description,
   path: "/certificates/",
 });
 
 export default function CertificatesPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Certificates", description, path: "/certificates/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Certificates", path: "/certificates/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Authenticity records"
         title="How certificates work"

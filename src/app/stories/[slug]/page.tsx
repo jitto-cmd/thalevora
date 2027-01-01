@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
+import { JsonLd } from "@/components/JsonLd";
 import { StatusNotice } from "@/components/StatusNotice";
 import { StoryBody } from "@/components/StoryBody";
 import { formatDate, getArtwork, getStory, isPublicArtwork, stories } from "@/lib/content";
-import { pageMeta } from "@/lib/meta";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { metaDescription, pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -25,7 +27,9 @@ export async function generateMetadata({
   if (!story) return {};
   return pageMeta({
     title: story.title,
-    description: story.standfirst,
+    // The full standfirst stays on the page; the search snippet is trimmed
+    // to crawlable length (Stage Two — meta description length).
+    description: metaDescription(story.standfirst),
     path: `/stories/${story.slug}/`,
     type: "article",
   });
@@ -63,16 +67,16 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
     (s) => s.slug !== story.slug && s.contentStatus === "approved",
   );
 
-  const jsonLd = articleJsonLd(story);
+  const article = articleJsonLd(story);
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Stories", path: "/stories/" },
+    { name: story.title, path: `/stories/${story.slug}/` },
+  ];
 
   return (
     <>
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      ) : null}
+      <JsonLd data={[...(article ? [article] : []), breadcrumbJsonLd(crumbs)]} />
 
       <div className="shell page-section">
         <StatusNotice status={story.contentStatus} />

@@ -1,18 +1,31 @@
 import { ArtworkCard } from "@/components/ArtworkCard";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { publicArtworks } from "@/lib/content";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { pageMeta } from "@/lib/meta";
+
+const description =
+  "Selected artworks from THALÉVORA, each with its artist, year, medium, production method and enquiry status.";
 
 export const metadata = pageMeta({
   title: "Works",
-  description:
-    "Selected artworks from THALÉVORA, each with its artist, year, medium, production method and enquiry status.",
+  description,
   path: "/works/",
 });
 
 export default function WorksPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Works", description, path: "/works/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Works", path: "/works/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Catalogue"
         title="Works"

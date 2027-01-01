@@ -9,6 +9,41 @@ export const SOCIAL_IMAGE = {
   alt: "The Pearl Legacy — a pearl in an open shell, a dhow and a stone fort at sunset (THALÉVORA).",
 };
 
+/**
+ * Factual brand description for search snippets and structured data
+ * (Global Search Visibility Programme §4). Says what THALÉVORA is, where it
+ * operates and what it does — nothing invented (no address, gallery,
+ * exhibitions, partnerships or credentials).
+ */
+export const BRAND_DESCRIPTION =
+  "THALÉVORA is a contemporary art house presenting luxury contemporary fine art and curated collections, with its initial market in Bahrain and international reach.";
+
+/**
+ * Search-snippet length control. Approved editorial copy is never altered:
+ * this only collapses whitespace and trims the copy used for the meta
+ * description so long statements are not truncated arbitrarily by search
+ * engines (Stage Two — meta description length).
+ */
+export function metaDescription(text: string, max = 165): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+
+  // Prefer complete sentences up to the limit.
+  const sentences = clean.match(/[^.!?]+[.!?]+/g) ?? [];
+  let out = "";
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  out = out.trim();
+  if (out.length >= 70) return out;
+
+  // A single long sentence: cut at a word boundary.
+  const cut = clean.slice(0, max);
+  const boundary = cut.lastIndexOf(" ");
+  return `${cut.slice(0, boundary > 0 ? boundary : cut.length).trim()}…`;
+}
+
 interface PageMetaInput {
   title: string;
   description: string;

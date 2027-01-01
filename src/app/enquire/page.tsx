@@ -1,19 +1,32 @@
+import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import enquiries from "@/content/enquiries.json";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/jsonld";
 import { mailto } from "@/lib/mail";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
+const description =
+  "Contact THALÉVORA about acquiring an artwork, artist submissions, or discussing a potential partnership. No direct sales, checkout or payment is available on this site.";
+
 export const metadata = pageMeta({
   title: "Enquire",
-  description:
-    "Contact THALÉVORA about acquiring an artwork, artist submissions, or discussing a potential partnership. No direct sales, checkout or payment is available on this site.",
+  description,
   path: "/enquire/",
 });
 
 export default function EnquirePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          webPageJsonLd({ title: "Enquire", description, path: "/enquire/" }),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Enquire", path: "/enquire/" },
+          ]),
+        ]}
+      />
       <PageHead
         eyebrow="Contact"
         title="Talk to THALÉVORA"

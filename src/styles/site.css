@@ -797,6 +797,13 @@
   color: var(--gold-on-light);
 }
 
+/* Non-linked artist credit (house works credited to THALÉVORA): same type,
+   but no link affordance, because there is no artist page to open. */
+span.work-detail__artist {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 .facts {
   margin-top: clamp(1.5rem, 2.5vw, 2rem);
   border-top: 1px solid var(--rule);

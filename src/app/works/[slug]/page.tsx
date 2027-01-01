@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArrowLink } from "@/components/ArrowLink";
+import { JsonLd } from "@/components/JsonLd";
 import { StatusNotice } from "@/components/StatusNotice";
 import enquiries from "@/content/enquiries.json";
-import { getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
+import { artists, getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
+import { breadcrumbJsonLd, visualArtworkJsonLd } from "@/lib/jsonld";
 import { artworkEnquiryBody, mailto } from "@/lib/mail";
+import { metaDescription } from "@/lib/meta";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return publicArtworks.map((artwork) => ({ slug: artwork.slug }));
+}
+
+/** Match the credited artist to an approved artist record, if one exists.
+ * House works credited to THALÉVORA match no artist record and are never
+ * linked to (or attributed to) J. VEYRA — brand and artist stay distinct. */
+function artistRecordFor(artistCredit: string) {
+  const key = artistCredit.replace(/\s+/g, "").toLowerCase();
+  return artists.find((a) => a.name.replace(/\s+/g, "").toLowerCase() === key);
 }
 
 export async function generateMetadata({
@@ -32,35 +44,21 @@ export async function generateMetadata({
   const pageTitle =
     artwork.artist === site.name ? artwork.title : `${artwork.title} — ${artwork.artist}`;
 
-  // ── Schema.org VisualArtwork structured data ────────────────
-  const baseDate = artwork.year
-    ? `${artwork.year}-01-01`
-    : new Date().toISOString().split("T")[0];
-
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "VisualArtwork",
-      name: artwork.title,
-      identifier: artwork.id,
-      creator: [{ "@type": "Person", name: artwork.artist }],
-      artMedium: artwork.medium,
-      description: artwork.story,
-      image: artwork.image.src,
-      url: canonicalPath,
-      datePublished: baseDate,
-      copyrightNotice: artwork.rights,
-    },
-  ];
+  // Search snippet: the full statement stays on the page; the meta
+  // description is trimmed to crawlable length (Stage Two).
+  const description = metaDescription(artwork.story);
 
   // ── Next.js page metadata (title, description, OG, Twitter) ────
-  const metadata: Metadata = {
+  // Structured data is rendered in the page body below via <JsonLd/>:
+  // the Next.js Metadata API ignores a `jsonLd` key, so it cannot be
+  // returned from here (Global Search Visibility Programme §6).
+  return {
     title: pageTitle,
-    description: artwork.story,
+    description,
     alternates: { canonical: canonicalPath },
     openGraph: {
       title: pageTitle,
-      description: artwork.story,
+      description,
       url: canonicalPath,
       siteName: "THALÉVORA",
       locale: "en_GB",
@@ -77,14 +75,9 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
-      description: artwork.story,
+      description,
       images: [artwork.image.src],
     },
-  };
-
-  return {
-    ...metadata,
-    ...jsonLd,
   };
 }
 
@@ -123,21 +116,32 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
   );
 
   const related = relatedArtworks(artwork);
+  const artistRecord = artistRecordFor(artwork.artist);
+  const canonicalPath = `/works/${artwork.slug}/`;
 
   return (
     <>
+      <JsonLd
+        data={[
+          visualArtworkJsonLd(artwork, artistRecord),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Works", path: "/works/" },
+            { name: artwork.title, path: canonicalPath },
+          ]),
+        ]}
+      />
       <div className="shell page-head">
         <p className="eyebrow page-head__eyebrow">{artwork.collection ?? "Selected work"}</p>
         <h1 className="work-detail__title">{artwork.title}</h1>
         <p className="work-detail__byline">
-          <a
-            className="work-detail__artist"
-            href="/artists/j-veyra/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {artwork.artist}
-          </a>
+          {artistRecord ? (
+            <Link className="work-detail__artist" href={`/artists/${artistRecord.slug}/`}>
+              {artwork.artist}
+            </Link>
+          ) : (
+            <span className="work-detail__artist">{artwork.artist}</span>
+          )}
           {artwork.year ? ` · ${artwork.year}` : ""}
         </p>
       </div>

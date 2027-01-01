@@ -1,0 +1,47 @@
+# THALÉVORA
+
+> THALÉVORA is a contemporary art house presenting luxury contemporary fine art and curated artistic collections, with its initial commercial market in Bahrain and international ambitions. Official website: https://thalevora.com
+
+THALÉVORA presents every work with clear attribution, medium and provenance information. The site is a curated catalogue and editorial platform: an artwork archive, artist profiles, essays, and a public certificate register. It sells nothing directly — there is no checkout or payment on the site; enquiries are handled by email.
+
+## Artists
+
+- [J. VEYRA](https://thalevora.com/artists/j-veyra/): Emerging contemporary visual artist based in Bahrain. Digital and AI-assisted practice exploring memory, place, architecture, identity, emotion and contemporary abstraction. Official portfolio and artwork archive.
+- [All artists](https://thalevora.com/artists/): Published artist profiles, published only with permission.
+
+## Collections
+
+- [Works](https://thalevora.com/works/): The published catalogue — each artwork has its own page with artist attribution, reference ID, medium, dimensions where available, production method, edition status and enquiry status.
+- Bahrain – Island of Pearls: THALÉVORA house works (BH-001, BH-003, BH-008), credited to THALÉVORA.
+- Artist's Perspective: Works by J. VEYRA (JV-002, JV-003).
+
+## Artworks
+
+- [The Pearl Legacy](https://thalevora.com/works/the-pearl-legacy/): BH-001, Bahrain – Island of Pearls.
+- [The Soul of Muharraq](https://thalevora.com/works/the-soul-of-muharraq/): BH-003, Bahrain – Island of Pearls.
+- [The Golden Harvest](https://thalevora.com/works/the-golden-harvest/): BH-008, Bahrain – Island of Pearls.
+- [Still Waiting, Still Here](https://thalevora.com/works/j-veyra-still-waiting-still-here/): JV-002, by J. VEYRA, Artist's Perspective.
+- [The Beauty of Having Lived](https://thalevora.com/works/j-veyra-the-beauty-of-having-lived/): JV-003, by J. VEYRA, Artist's Perspective.
+
+## Stories
+
+- [Introducing THALÉVORA](https://thalevora.com/stories/introducing-thalevora/): What THALÉVORA is and how it works.
+- [The Island of Pearls](https://thalevora.com/stories/the-island-of-pearls/): Bahrain's pearling past and the visual language of the Heritage Collection.
+- [How to Read a Fine Art Print Certificate](https://thalevora.com/stories/how-to-read-a-fine-art-print-certificate/): What a THALÉVORA certificate records and what it does not prove.
+
+## Important pages
+
+- [Certificates](https://thalevora.com/certificates/): Public certificate register and how identifiers are read.
+- [Enquire](https://thalevora.com/enquire/): Enquiry routes for collectors, artists and partnerships.
+- [Privacy](https://thalevora.com/privacy/): What the site collects (no forms, accounts, cookies or analytics).
+- [Sitemap](https://thalevora.com/sitemap.xml): All indexable pages.
+- [Robots](https://thalevora.com/robots.txt): Crawl policy.
+
+## Contact
+
+- Email: hello@thalevora.com
+- Location: Bahrain (initial commercial market; international ambitions)
+
+## Optional
+
+- [llms.txt](https://thalevora.com/llms.txt): This file.
