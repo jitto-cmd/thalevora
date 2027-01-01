@@ -1,0 +1,33 @@
+﻿PASS  page title present & unique ΓÇö The Courtyard of Memories ΓÇö THAL├ëVORA
+PASS  meta description 70-170 chars ΓÇö 162 chars: "Some places hold memories beyond their walls. Inspired by the warmth of traditioΓÇª"
+PASS  canonical URL ΓÇö https://thalevora.com/works/the-courtyard-of-memories/
+PASS  exactly one VisualArtwork + one BreadcrumbList ΓÇö Organization, WebSite, VisualArtwork, BreadcrumbList
+PASS  VisualArtwork identifier BH-005
+PASS  creator is Organization THAL├ëVORA ΓÇö {"@type":"Organization","name":"THAL├ëVORA","url":"https://thalevora.com"}
+PASS  no invented dateCreated
+PASS  JSON-LD image absolute + matches record ΓÇö https://thalevora.com/images/artworks/bh-005-the-courtyard-of-memories.webp
+PASS  copyrightNotice contains ┬⌐ 2026 THAL├ëVORA
+PASS  JSON-LD url canonical
+PASS  breadcrumb trail Home > Works > title
+PASS  img src correct
+PASS  img width/height 1254
+PASS  descriptive alt (>100 chars, named) ΓÇö 302 chars
+PASS  facts row shows Reference BH-005
+PASS  collection shown (en-dash title)
+PASS  no J. VEYRA attribution on page
+PASS  approved description verbatim (3 openings)
+PASS  production method row
+PASS  works listing links to new page
+PASS  works listing shows title
+PASS  works listing shows new image
+PASS  sitemap count 17 (was 16) ΓÇö 17 URLs
+PASS  sitemap contains BH-005 URL
+PASS  existing page intact: works/the-pearl-legacy ΓÇö The Pearl Legacy ΓÇö THAL├ëVORA
+PASS  existing page intact: works/the-soul-of-muharraq ΓÇö The Soul of Muharraq ΓÇö THAL├ëVORA
+PASS  existing page intact: works/the-golden-harvest ΓÇö The Golden Harvest ΓÇö THAL├ëVORA
+PASS  existing page intact: works/j-veyra-still-waiting-still-here ΓÇö Still Waiting, Still Here ΓÇö J. VEYRA ΓÇö THAL├ëVORA
+PASS  existing page intact: works/j-veyra-the-beauty-of-having-lived ΓÇö The Beauty of Having Lived ΓÇö J. VEYRA ΓÇö THAL├ëVORA
+PASS  robots.txt unchanged (allow-all + sitemap)
+
+30/30 checks passed
+meta description: "Some places hold memories beyond their walls. Inspired by the warmth of traditional Bahraini homes, this artwork celebrates the beauty of courtyard life ΓÇö carvedΓÇª"

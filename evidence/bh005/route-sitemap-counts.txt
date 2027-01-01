@@ -1,0 +1,16 @@
+BH-005 route and sitemap counts — before/after
+==============================================
+
+BEFORE (pre-change baseline, measured from out/ produced by the previous
+production build, commit 7290218):
+  routes (directories with index.html, ex-404): 16
+  sitemap.xml <loc> entries:                    16
+
+AFTER (out/ produced by this change's production build):
+  routes:                                       17   (npm run postbuild: "sitemap.xml written with 17 route(s)")
+  sitemap.xml <loc> entries:                    17
+
+Delta: +1 route, +1 sitemap URL
+New route: https://thalevora.com/works/the-courtyard-of-memories/
+
+Verified by: evidence/bh005/postbuild-verification.txt (30/30 checks)
