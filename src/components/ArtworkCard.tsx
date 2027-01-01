@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { artistByCredit } from "@/lib/content";
 import type { Artwork } from "@/lib/types";
 
 /** Compact caption line: medium -- or year -- or an honest placeholder. */
@@ -8,21 +9,19 @@ export function artworkMeta(artwork: Artwork): string {
     .join(" · ");
 }
 
-/** Artist name with clickable link to artist profile. */
+/**
+ * Artist name, linked only when an approved artist profile exists for the
+ * credit. House works credited to THALÉVORA render as plain text: the link
+ * target must never be guessed from the name (a slugified "THALÉVORA" once
+ * produced a 404), and the brand must not be linked to J. VEYRA's profile.
+ */
 export function artistMeta(artwork: Artwork): React.ReactNode {
-  const slug = artwork.artist
-    .toLowerCase()
-    .replace('.', '')
-    .replace(/\s/g, '-');
+  const artist = artistByCredit(artwork.artist);
+  if (!artist) return <span className="work__artist">{artwork.artist}</span>;
   return (
-    <a
-      className="work__artist"
-      href={`/artists/${slug}`}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
+    <Link className="work__artist" href={`/artists/${artist.slug}/`}>
       {artwork.artist}
-    </a>
+    </Link>
   );
 }
 

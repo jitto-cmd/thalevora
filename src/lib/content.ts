@@ -28,6 +28,18 @@ export function getArtist(slug: string): Artist | undefined {
   return artists.find((a) => a.slug === slug);
 }
 
+/**
+ * Match an artwork's credited artist to an approved artist record.
+ * House works credited to THALÉVORA match no record, so they are never
+ * linked to (or attributed to) J. VEYRA — brand and artist stay distinct
+ * (Global Search Visibility Programme §4). Comparison ignores spacing and
+ * case so "J. VEYRA" matches the record name "J.VEYRA".
+ */
+export function artistByCredit(credit: string): Artist | undefined {
+  const key = credit.replace(/\s+/g, "").toLowerCase();
+  return artists.find((a) => a.name.replace(/\s+/g, "").toLowerCase() === key);
+}
+
 export function getStory(slug: string): Story | undefined {
   return stories.find((s) => s.slug === slug);
 }

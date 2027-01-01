@@ -6,7 +6,7 @@ import { ArrowLink } from "@/components/ArrowLink";
 import { JsonLd } from "@/components/JsonLd";
 import { StatusNotice } from "@/components/StatusNotice";
 import enquiries from "@/content/enquiries.json";
-import { artists, getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
+import { artistByCredit, getArtwork, isPublicArtwork, publicArtworks, relatedArtworks } from "@/lib/content";
 import { breadcrumbJsonLd, visualArtworkJsonLd } from "@/lib/jsonld";
 import { artworkEnquiryBody, mailto } from "@/lib/mail";
 import { metaDescription } from "@/lib/meta";
@@ -16,14 +16,6 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return publicArtworks.map((artwork) => ({ slug: artwork.slug }));
-}
-
-/** Match the credited artist to an approved artist record, if one exists.
- * House works credited to THALÉVORA match no artist record and are never
- * linked to (or attributed to) J. VEYRA — brand and artist stay distinct. */
-function artistRecordFor(artistCredit: string) {
-  const key = artistCredit.replace(/\s+/g, "").toLowerCase();
-  return artists.find((a) => a.name.replace(/\s+/g, "").toLowerCase() === key);
 }
 
 export async function generateMetadata({
@@ -116,7 +108,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
   );
 
   const related = relatedArtworks(artwork);
-  const artistRecord = artistRecordFor(artwork.artist);
+  const artistRecord = artistByCredit(artwork.artist);
   const canonicalPath = `/works/${artwork.slug}/`;
 
   return (
