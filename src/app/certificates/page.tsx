@@ -32,6 +32,7 @@ export default function CertificatesPage() {
         eyebrow="Authenticity records"
         title="How certificates work"
         standfirst="A certificate is a record of what was issued and by whom. It is deliberately modest about what it proves — this page sets out exactly what is recorded, and what is not."
+        className="page-head--editorial"
       />
 
       <div className="shell page-section certificate-layout">
@@ -109,7 +110,7 @@ export default function CertificatesPage() {
           </div>
         </div>
 
-        <div>
+        <div className="certificate-layout__aside">
           <CertificateLookup />
 
           <div className="prose" style={{ marginTop: "clamp(2rem, 4vw, 3rem)" }}>

@@ -46,8 +46,9 @@ export default function StoriesPage() {
         eyebrow="Editorial"
         title="Stories"
         standfirst="Artwork stories, place and culture essays and practical notes on collecting. Fewer pieces, published only when they are ready."
+        className="page-head--editorial"
       />
-      <div className="shell page-section">
+      <div className="shell page-section stories-index">
         <article className="story-index__item story-index__item--featured">
           <p className="story-index__meta">{featured.pillar}</p>
           <h2 className="story-index__title">
@@ -62,7 +63,10 @@ export default function StoriesPage() {
           {rest.map((story) => {
             const image = storyThumbnail(story);
             return (
-              <li className="story-index__item" key={story.slug}>
+              <li
+                className={image ? "story-index__item" : "story-index__item story-index__item--no-media"}
+                key={story.slug}
+              >
                 {image ? (
                   <img
                     className="story-index__thumb"
@@ -74,14 +78,16 @@ export default function StoriesPage() {
                     decoding="async"
                   />
                 ) : null}
-                <p className="story-index__meta">{story.pillar}</p>
-                <h2 className="story-index__title">
-                  <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
-                </h2>
-                <p className="story-index__standfirst">{story.standfirst}</p>
-                <p className="story-index__date">
-                  {formatDate(story.date)} · {story.author}
-                </p>
+                <div className="story-index__body">
+                  <p className="story-index__meta">{story.pillar}</p>
+                  <h2 className="story-index__title">
+                    <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
+                  </h2>
+                  <p className="story-index__standfirst">{story.standfirst}</p>
+                  <p className="story-index__date">
+                    {formatDate(story.date)} · {story.author}
+                  </p>
+                </div>
               </li>
             );
           })}

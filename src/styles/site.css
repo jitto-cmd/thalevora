@@ -1371,4 +1371,170 @@ span.work-detail__artist {
 }
 /* No duplicate image CSS — single artwork image presentation */
 
+/* ==========================================================================
+   Editorial page refinement (UI/UX directive — Stories, Certificates,
+   Privacy notice). Scoped overrides only: wider reading columns, larger
+   article thumbnails, balanced two-column proportions and a more prominent
+   certificate lookup. Shared tokens, header, footer, type scale, artwork
+   pages, structured data and all functionality are untouched.
+   ========================================================================== */
+
+/* --- Page head: introductory text scale on the three pages ---------------- */
+.page-head--editorial .page-head__standfirst {
+  max-width: 68ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+}
+
+/* --- Stories index: full-width editorial rows ----------------------------- */
+.stories-index .story-index {
+  /* One editorial row per article (was a two-column grid). Rows are
+     separated by their own padding and rule — no extra grid gap. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+/* Bracket the featured entry so the list reads as one intentional block.
+   Higher specificity than the row rule below so display stays block. */
+.stories-index .story-index__item.story-index__item--featured {
+  display: block;
+  border-top: 1px solid var(--rule);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.stories-index .story-index__item--featured .story-index__title {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+}
+
+.stories-index .story-index__item--featured .story-index__standfirst {
+  max-width: 72ch;
+  font-size: 1.05rem;
+}
+
+/* Each article: material thumbnail beside its text, full content width. */
+.stories-index .story-index__item {
+  display: grid;
+  grid-template-columns: clamp(240px, 26vw, 400px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+}
+
+/* Square artwork thumbnails are shown in full — never cropped. */
+.stories-index .story-index__thumb {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.stories-index .story-index__title {
+  font-size: clamp(1.6rem, 2.9vw, 2.5rem);
+  margin-top: 0.6rem;
+}
+
+.stories-index .story-index__standfirst {
+  max-width: 70ch;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.stories-index .story-index__date {
+  margin-top: 1.1rem;
+}
+
+/* Text-only article (no related artwork): the body spans the full row so
+   the card stays balanced beside image-led entries. */
+.stories-index .story-index__item--no-media .story-index__body {
+  grid-column: 1 / -1;
+  max-width: 82ch;
+}
+
+@media (max-width: 768px) {
+  .stories-index .story-index__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .stories-index .story-index__thumb {
+    max-width: min(100%, 24rem);
+  }
+}
+
+/* --- Certificates: balanced columns, readable measure --------------------- */
+/* Column ratio only above the stacking breakpoint — the base rule is
+   declared earlier at equal specificity, so it must not win below 769px. */
+@media (min-width: 769px) {
+  .certificate-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+/* The explanatory column now fills its column instead of stopping at the
+   shared 50% reading measure (which crushed it to ~320px on desktop). */
+.certificate-layout .prose {
+  max-width: 100%;
+}
+
+.certificate-layout .prose p {
+  line-height: 1.72;
+}
+
+/* Section headings sit a clear step below the page title (hierarchy). */
+.certificate-layout .prose h2 {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+.certificate-layout__seal {
+  width: clamp(150px, 18vw, 280px);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+/* The lookup column follows the reader down the long explanatory column.
+   Sticky only where the viewport is tall enough to show the whole panel. */
+@media (min-width: 769px) and (min-height: 760px) {
+  .certificate-layout__aside {
+    position: sticky;
+    top: clamp(2rem, 4vw, 3rem);
+  }
+}
+
+/* --- Certificate lookup: more prominent panel and controls ---------------- */
+.lookup {
+  border: 1px solid var(--rule);
+  padding: clamp(2rem, 4.5vw, 3rem);
+}
+
+.lookup__title {
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+}
+
+.lookup__hint {
+  font-size: 0.95rem;
+}
+
+.lookup__input {
+  padding: 1rem 1.1rem;
+  font-size: 1rem;
+}
+
+.lookup__button {
+  padding: 1rem 2rem;
+  font-size: 0.78rem;
+}
+
+/* --- Privacy notice: comfortable reading column --------------------------- */
+.privacy-page .prose {
+  max-width: 810px; /* 760–850px reading band */
+}
+
+.privacy-page .prose p {
+  line-height: 1.72;
+}
+
+.privacy-page .prose h2 {
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
 

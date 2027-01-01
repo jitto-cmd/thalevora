@@ -29,9 +29,10 @@ export default function PrivacyPage() {
         eyebrow="Legal"
         title="Privacy notice"
         standfirst="This notice describes what the version one website actually collects. It is short because the site does very little."
+        className="page-head--editorial"
       />
 
-      <div className="shell page-section">
+      <div className="shell page-section privacy-page">
         <div className="prose">
           <h2>Who is responsible</h2>
           <p>
