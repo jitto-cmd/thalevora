@@ -1,0 +1,32 @@
+﻿PASS  BH-005 page HTTP 200 ΓÇö 200
+PASS  live title ΓÇö The Courtyard of Memories ΓÇö THAL├ëVORA
+PASS  live meta description 70-170 chars ΓÇö 162 chars
+PASS  live canonical ΓÇö https://thalevora.com/works/the-courtyard-of-memories/
+PASS  live VisualArtwork present (single)
+PASS  live creator Organization THAL├ëVORA
+PASS  live identifier BH-005, no dateCreated
+PASS  live page types no duplicates ΓÇö Organization, WebSite, VisualArtwork, BreadcrumbList
+PASS  live image HTTP 200 + webp ΓÇö 200 image/webp 490442 bytes
+PASS  live image bytes match local build ΓÇö 490442
+PASS  live sitemap 17 URLs ΓÇö 17
+PASS  live sitemap contains BH-005
+PASS  live robots.txt unchanged ΓÇö "User-agent: *\nAllow: /\n\nSitemap: https://thalevora.com/sitemap.xml\n"
+PASS  live llms.txt unmodified (still 5 artwork links, no BH-005)
+PASS  existing route 200: / ΓÇö 200
+PASS  existing route 200: /works/ ΓÇö 200
+PASS  existing route 200: /works/the-pearl-legacy/ ΓÇö 200
+PASS  existing route 200: /works/the-soul-of-muharraq/ ΓÇö 200
+PASS  existing route 200: /works/the-golden-harvest/ ΓÇö 200
+PASS  existing route 200: /works/j-veyra-still-waiting-still-here/ ΓÇö 200
+PASS  existing route 200: /works/j-veyra-the-beauty-of-having-lived/ ΓÇö 200
+PASS  existing route 200: /artists/ ΓÇö 200
+PASS  existing route 200: /artists/j-veyra/ ΓÇö 200
+PASS  existing route 200: /stories/ ΓÇö 200
+PASS  existing route 200: /stories/the-island-of-pearls/ ΓÇö 200
+PASS  existing route 200: /certificates/ ΓÇö 200
+PASS  existing route 200: /enquire/ ΓÇö 200
+PASS  existing route 200: /privacy/ ΓÇö 200
+PASS  live works listing links BH-005
+PASS  live works listing shows 6 artwork cards ΓÇö 6
+
+30/30 live checks passed
