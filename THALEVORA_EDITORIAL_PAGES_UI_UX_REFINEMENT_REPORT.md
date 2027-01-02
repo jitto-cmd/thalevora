@@ -268,3 +268,180 @@ are noted here as evidence the responsive behaviour was actively regression-test
 than assumed.
 
 **Classification: B — implemented and tested, awaiting founder review.**
+
+---
+---
+
+# Part II — Second-stage refinement (whitespace balance directive)
+
+**Scope:** Stories, Certificates, Privacy Notice · **Sequence:** Stage 1 → Stage 2 → Stage 3,
+each verified before the next · **Deployment: NOT AUTHORISED — all work is local.**
+
+## II.1 Executive summary
+
+All three stages were implemented and verified against their acceptance criteria. The three
+page layouts now use their full desktop width without leaving unused strips: Stories splits
+every row internally (no right-side voids), Certificates groups the seal with the lookup in a
+rebalanced `1.1fr / 1fr` layout (bottom-right void reduced from ~470 px to ~285 px of natural
+column tail), and Privacy flows sequentially across two balanced columns from 900 px upward.
+All gates are green and no content, functionality, palette, typography, header/footer, SEO,
+structured data or protected files were touched.
+
+## II.2 Stage 1 — Stories (`/stories/`)
+
+**Changes**
+
+- Featured story restructured into a two-column `lead` (pillar + title) / `aside`
+  (standfirst + date) arrangement, bracketed by restrained 1 px top and bottom rules
+  (the list's own `border-top` was disabled to avoid a doubled rule).
+- Image-led secondary story: larger image left (`clamp(360px, 38vw, 560px)`, measured
+  547 px at 1440) + editorial content right, `align-items: center` so the taller portrait
+  thumbnail never leaves an uneven row baseline.
+- Text-only story: two-column title / description split, matching the featured rhythm.
+- Natural image aspect ratio restored (`aspect-ratio: 1/1` removed in favour of
+  `height: auto`) — the 1600×1751 portrait thumb is no longer distorted or cropped.
+
+**Verification**
+
+| Check | Result |
+|---|---|
+| Featured columns @1440 | 662 px / 576 px (title left, standfirst right) |
+| Image row @1440 | 547 px image / 691 px content, vertically centred |
+| Text-only row @1440 | 662 px / 576 px — no right-side void |
+| Single column @390 / @768 | ✅ (all rows stack) |
+| Overflow / broken images, 5 widths | ✅ 0 / 0 |
+
+**Defect found and fixed during verification:** at ≤768 px the image row initially stayed
+two-column (the base `:not(.story-index__item--no-media)` selector outranked the media-query
+selector), causing 120 px of horizontal overflow at 390 px. The media query now repeats the
+`:not()` selector at equal specificity; re-probe confirmed single-column stacking and 0 px
+overflow at 390 and 768.
+
+## II.3 Stage 2 — Certificates (`/certificates/`)
+
+**Pre-implementation verification (read-only):** base `.lookup` styles (panel, title, hint,
+form, field, label, input, button, result, status, record, disclaimer) and
+`CertificateLookup.tsx` were inspected before any edit. Logic confirmed: `trim →
+toUpperCase → strip whitespace`; empty input clears the result; match on certificate ID or
+artwork reference; unknown input renders the not-found message. Component and registry were
+**not modified**. Registry currently holds 0 published records (updated 2026-12-29).
+
+**Changes**
+
+- Seal moved from the top of the left column into `certificate-layout__aside`, directly
+  above the lookup panel (28 px gap @1440), sized `clamp(104px, 12vw, 164px)` for the
+  narrower column — the emblem now reads as part of the verification function.
+- Explanatory content begins at the top of the left column (first element:
+  "What a certificate records").
+- Column ratio rebalanced to `1.1fr / 1fr` (measured 637 px / 579 px @1440).
+- Sticky positioning removed (the grouped seal + lookup column no longer needs to follow
+  the reader); `asidePosition=static` confirmed at every width.
+- Vertical gaps tightened: `.certificate-layout` gap `clamp(2.5rem, 4.5vw, 4.5rem)`,
+  explanatory `h2` top margin `clamp(1.75rem, 3vw, 2.25rem)`.
+- Lookup proportions refined: panel padding `clamp(1.75rem, 3.5vw, 2.5rem)`, input
+  `1rem 1.15rem`, button `1rem 2.25rem`, form gap `0.85rem`.
+
+**Lookup scenario tests (DOM probe against the built `out/` page)**
+
+| Scenario | Input | Result |
+|---|---|---|
+| Empty input | `""` | Result area cleared (no message) ✅ |
+| Whitespace-only input | `"   "` | Cleared after normalisation ✅ |
+| Known-record candidate | `TH-COA-0001` | Not-found message (register has 0 records) ✅ |
+| Unknown record | `BH-999` | Not-found message ✅ |
+| Normalisation | `"  th coa 0001 "` | Parsed without error → not-found message ✅ |
+
+The known-record *found* branch cannot be exercised while the register publishes 0 records;
+the code path is untouched (component edited 0 times, 12/12 unit tests pass).
+
+**Balance:** column heights @1440 = 1103 px vs 818 px (previously ~470 px of unused
+bottom-right area; now a natural ~285 px column tail). Responsive stacking verified:
+single column at 390/768, seal-to-panel gap 20–28 px at every width, 0 overflow, 0 broken
+images.
+
+## II.4 Stage 3 — Privacy Notice (`/privacy/`)
+
+**Changes (CSS only — `privacy/page.tsx` untouched, zero text altered)**
+
+- `column-count: 2` from `min-width: 900px`, `column-gap: clamp(2.5rem, 5vw, 4.5rem)`,
+  `max-width: 100%` (the 810 px reading cap still applies below 900 px).
+- `break-inside: avoid` on headings, paragraphs and lists; `break-after: avoid` on headings
+  — headings stay with their following paragraph and never strand at a column bottom.
+- Tablet (≤768 px) and the 769–899 px band remain single-column in original order.
+
+**Verification**
+
+| Check | Result |
+|---|---|
+| DOM order (all widths) | `H2,P ×9 + P` — byte-identical sequence, unchanged ✅ |
+| Column flow @1440 | col 1 = sections 1–4, col 2 = sections 5–9 (sequential) ✅ |
+| Stranded headings (probe, 9 headings × 6 widths) | 0 stranded — every heading shares its column with its paragraph ✅ |
+| `column-count` @900/1024/1280/1440 | 2 ✅ · @390/768: single column ✅ |
+| Overflow / broken images, 6 widths | ✅ 0 / 0 |
+
+The 900 px breakpoint was chosen so each column keeps a ~50 ch+ measure; using two columns
+from 769 px would have squeezed legal text to ~40 ch.
+
+## II.5 Final QA
+
+| Gate | Result |
+|---|---|
+| `npm run lint` | ✅ exit 0 |
+| `npm run typecheck` | ✅ exit 0 |
+| `npm test` (existing suite) | ✅ 12 pass / 0 fail |
+| `npm run audit:content:strict` | ✅ "all content approved" |
+| `npm run build` (production) | ✅ exit 0 |
+| Routes | ✅ 17/17 return 200 on the built output |
+| Sitemap | ✅ 17 routes, unchanged (no route added/removed) |
+| Horizontal overflow | ✅ 0 across 3 pages × 5 widths (probe log) |
+| Broken images | ✅ 0 across 15 combinations |
+| Typography clipping | ✅ none observed in the 15 QA screenshots |
+| Functional regressions | ✅ lookup probe, mailto routes, JSON-LD, nav all intact |
+
+## II.6 Modified files (second stage)
+
+| File | Change |
+|---|---|
+| `src/app/stories/page.tsx` | Featured/image/text rows split into lead/aside structures |
+| `src/app/certificates/page.tsx` | Seal moved into the aside above the lookup panel |
+| `src/styles/site.css` | Stories grid, certificates ratio/sticky/seal/lookup, privacy two-column block |
+
+`src/app/privacy/page.tsx` was **not** modified. No other source file changed; no new
+dependencies; robots.txt, llms.txt, artwork catalogue, BH-005, TruzBiz, DNS/Cloudflare/email
+untouched.
+
+## II.7 Deliverables
+
+1. **Report:** this document (Part II appended).
+2. **Before/after screenshots:** `evidence/editorial-uiux/before/` (original) vs
+   `evidence/editorial-uiux/stage2/` (final); first-stage intermediate in `after/`.
+3. **Revised 1440 px founder set:** `Founder Review — Editorial UIUX After Screenshots/`
+   (three refreshed 1440 px shots, byte-identical copies of the stage-2 captures).
+4. **Responsive QA evidence:** `evidence/editorial-uiux/stage2/qa/` (15 screenshots:
+   3 pages × 1440/1280/1024/768/390) + `stage2/responsive-probe-log.txt` (DOM probe log).
+5. **Functional test results:** II.3 lookup table + II.5 gates.
+6. **Modified files:** II.6 (3 files).
+7. **Remaining visual compromises:** II.8 below.
+
+## II.8 Remaining visual compromises
+
+1. **Certificates column tail (~285 px @1440):** the explanatory column is inherently
+   longer than the seal + lookup + register block. The directive forbids decorative fillers,
+   so the right column simply ends higher — much reduced from the previous ~470 px void.
+2. **Certificates mobile ordering:** on single-column layouts the seal now appears after the
+   explanatory text (still immediately above the lookup), following the directive to group
+   the seal with the verification function; previously it led the page.
+3. **Privacy two-column starts at 900 px:** the 769–899 px band stays single-column to
+   protect line length; a small amount of width usage is sacrificed for legal readability.
+4. **Stories stacks at ≤768 px:** the `360px` minimum image width leaves no usable text
+   column below ~900 px, so tablet portrait shows a single column by design.
+5. **Lookup label wraps to two lines** at panel widths below ~430 px (existing label text,
+   unchanged).
+
+## II.9 Deployment status and classification
+
+**Not deployed. Not pushed.** Local commits `dc2a10f` → `6640184` remain recoverable;
+stage-2 changes are working-tree only, ahead 2 of `origin/main`. The founder reviews the
+revised 1440 px screenshots and gives separate approval before any deployment.
+
+**Classification: A — visual refinement complete, gates green, ready for founder approval.**

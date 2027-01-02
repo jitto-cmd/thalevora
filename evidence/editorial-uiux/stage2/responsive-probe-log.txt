@@ -1,0 +1,130 @@
+﻿PROBE width=390 path=/stories/
+innerWidth=390
+docScrollWidth=375 clientWidth=375 overflowX=false
+.story-index__item--featured -> display=grid cols=335px colCount=auto
+.story-index > .story-index__item:not(.story-index__item--no-media) -> display=grid cols=335px colCount=auto
+.story-index__item--no-media -> display=grid cols=335px colCount=auto
+images=2 broken=0
+
+PROBE width=768 path=/stories/
+innerWidth=768
+docScrollWidth=753 clientWidth=753 overflowX=false
+.story-index__item--featured -> display=grid cols=676.219px colCount=auto
+.story-index > .story-index__item:not(.story-index__item--no-media) -> display=grid cols=676.219px colCount=auto
+.story-index__item--no-media -> display=grid cols=676.219px colCount=auto
+images=2 broken=0
+
+PROBE width=1024 path=/stories/
+innerWidth=1024
+docScrollWidth=1009 clientWidth=1009 overflowX=false
+.story-index__item--featured -> display=grid cols=468.5px 407.391px colCount=auto
+.story-index > .story-index__item:not(.story-index__item--no-media) -> display=grid cols=389.109px 486.797px colCount=auto
+.story-index__item--no-media -> display=grid cols=468.5px 407.391px colCount=auto
+images=2 broken=0
+
+PROBE width=1280 path=/stories/
+innerWidth=1280
+docScrollWidth=1265 clientWidth=1265 overflowX=false
+.story-index__item--featured -> display=grid cols=587.625px 510.969px colCount=auto
+.story-index > .story-index__item:not(.story-index__item--no-media) -> display=grid cols=486.391px 612.219px colCount=auto
+.story-index__item--no-media -> display=grid cols=587.625px 510.969px colCount=auto
+images=2 broken=0
+
+PROBE width=1440 path=/stories/
+innerWidth=1440
+docScrollWidth=1425 clientWidth=1425 overflowX=false
+.story-index__item--featured -> display=grid cols=662.078px 575.734px colCount=auto
+.story-index > .story-index__item:not(.story-index__item--no-media) -> display=grid cols=547.188px 690.625px colCount=auto
+.story-index__item--no-media -> display=grid cols=662.078px 575.734px colCount=auto
+images=2 broken=0
+
+PROBE width=390 path=/certificates/
+innerWidth=390
+docScrollWidth=375 clientWidth=375 overflowX=false
+.certificate-layout -> display=grid cols=335px colCount=auto
+images=2 broken=0
+certColumns=1649 vs 882
+asidePosition=static
+sealBottom=2194 panelTop=2214 gap=20
+
+PROBE width=768 path=/certificates/
+innerWidth=768
+docScrollWidth=753 clientWidth=753 overflowX=false
+.certificate-layout -> display=grid cols=676.219px colCount=auto
+images=2 broken=0
+certColumns=1048 vs 634
+asidePosition=static
+sealBottom=1507 panelTop=1527 gap=20
+
+PROBE width=1024 path=/certificates/
+innerWidth=1024
+docScrollWidth=1009 clientWidth=1009 overflowX=false
+.certificate-layout -> display=grid cols=450.75px 409.797px colCount=auto
+images=2 broken=0
+certColumns=1359 vs 862
+asidePosition=static
+sealBottom=496 panelTop=521 gap=26
+
+PROBE width=1280 path=/certificates/
+innerWidth=1280
+docScrollWidth=1265 clientWidth=1265 overflowX=false
+.certificate-layout -> display=grid cols=565.391px 514.016px colCount=auto
+images=2 broken=0
+certColumns=1177 vs 901
+asidePosition=static
+sealBottom=591 panelTop=619 gap=28
+
+PROBE width=1440 path=/certificates/
+innerWidth=1440
+docScrollWidth=1425 clientWidth=1425 overflowX=false
+.certificate-layout -> display=grid cols=637.047px 579.156px colCount=auto
+images=2 broken=0
+certColumns=1103 vs 818
+asidePosition=static
+sealBottom=630 panelTop=658 gap=28
+
+PROBE width=390 path=/privacy/
+innerWidth=390
+docScrollWidth=375 clientWidth=375 overflowX=false
+.privacy-page .prose -> display=block cols=none colCount=auto
+images=1 broken=0
+privacyChildOrder=H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,P
+privacyHeadings=9 stranded: ok "Who is responsible" top=378 | ok "What this website co" top=619 | ok "Email enquiries" top=806 | ok "Hosting and server l" top=1102 | ok "Third parties" top=1371 | ok "Links to other sites" top=1585 | ok "Keeping records" top=1772 | ok "Your choices" top=2013 | ok "Changes to this noti" top=2255
+privacyColCount=auto
+
+PROBE width=768 path=/privacy/
+innerWidth=768
+docScrollWidth=753 clientWidth=753 overflowX=false
+.privacy-page .prose -> display=block cols=none colCount=auto
+images=1 broken=0
+privacyChildOrder=H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,P
+privacyHeadings=9 stranded: ok "Who is responsible" top=350 | ok "What this website co" top=509 | ok "Email enquiries" top=640 | ok "Hosting and server l" top=827 | ok "Third parties" top=1013 | ok "Links to other sites" top=1172 | ok "Keeping records" top=1304 | ok "Your choices" top=1463 | ok "Changes to this noti" top=1622
+privacyColCount=auto
+
+PROBE width=1024 path=/privacy/
+innerWidth=1024
+docScrollWidth=1009 clientWidth=1009 overflowX=false
+.privacy-page .prose -> display=block cols=none colCount=2
+images=1 broken=0
+privacyChildOrder=H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,P
+privacyHeadings=9 stranded: ok "Who is responsible" top=412 | ok "What this website co" top=631 | ok "Email enquiries" top=795 | ok "Hosting and server l" top=1041 | ok "Third parties" top=371 | ok "Links to other sites" top=562 | ok "Keeping records" top=726 | ok "Your choices" top=945 | ok "Changes to this noti" top=1137
+privacyColCount=2
+
+PROBE width=1280 path=/privacy/
+innerWidth=1280
+docScrollWidth=1265 clientWidth=1265 overflowX=false
+.privacy-page .prose -> display=block cols=none colCount=2
+images=1 broken=0
+privacyChildOrder=H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,P
+privacyHeadings=9 stranded: ok "Who is responsible" top=483 | ok "What this website co" top=685 | ok "Email enquiries" top=860 | ok "Hosting and server l" top=1090 | ok "Third parties" top=435 | ok "Links to other sites" top=610 | ok "Keeping records" top=785 | ok "Your choices" top=987 | ok "Changes to this noti" top=1189
+privacyColCount=2
+
+PROBE width=1440 path=/privacy/
+innerWidth=1440
+docScrollWidth=1425 clientWidth=1425 overflowX=false
+.privacy-page .prose -> display=block cols=none colCount=2
+images=1 broken=0
+privacyChildOrder=H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,H2,P,P
+privacyHeadings=9 stranded: ok "Who is responsible" top=511 | ok "What this website co" top=715 | ok "Email enquiries" top=892 | ok "Hosting and server l" top=1124 | ok "Third parties" top=463 | ok "Links to other sites" top=640 | ok "Keeping records" top=789 | ok "Your choices" top=966 | ok "Changes to this noti" top=1143
+privacyColCount=2
+

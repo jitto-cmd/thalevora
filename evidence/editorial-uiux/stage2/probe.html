@@ -1,0 +1,114 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>layout probe</title>
+<pre id="out">running…</pre>
+<iframe id="f" style="width: 390px; height: 900px; border: 0"></iframe>
+<script>
+  const params = new URLSearchParams(location.search);
+  const w = parseInt(params.get("w") || "390", 10);
+  const path = params.get("path") || "/stories/";
+  const f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.src = path;
+  f.onload = async () => {
+    await new Promise((r) => setTimeout(r, 2000));
+    const d = f.contentDocument;
+    const win = f.contentWindow;
+    const res = [];
+    res.push("PROBE width=" + w + " path=" + path);
+    res.push("innerWidth=" + win.innerWidth);
+    res.push(
+      "docScrollWidth=" +
+        d.documentElement.scrollWidth +
+        " clientWidth=" +
+        d.documentElement.clientWidth +
+        " overflowX=" +
+        (d.documentElement.scrollWidth > d.documentElement.clientWidth)
+    );
+    const sel = [
+      ".story-index__item--featured",
+      ".story-index > .story-index__item:not(.story-index__item--no-media)",
+      ".story-index__item--no-media",
+      ".certificate-layout",
+      ".privacy-page .prose",
+    ];
+    sel.forEach((s) => {
+      const el = d.querySelector(s);
+      if (el) {
+        const cs = win.getComputedStyle(el);
+        res.push(
+          s +
+            " -> display=" +
+            cs.display +
+            " cols=" +
+            cs.gridTemplateColumns +
+            " colCount=" +
+            cs.columnCount
+        );
+      }
+    });
+    const imgs = Array.from(d.images);
+    res.push(
+      "images=" +
+        imgs.length +
+        " broken=" +
+        imgs.filter((i) => !i.complete || i.naturalWidth === 0).length
+    );
+    const layout = d.querySelector(".certificate-layout");
+    if (layout) {
+      const kids = Array.from(layout.children);
+      res.push(
+        "certColumns=" +
+          kids
+            .map((k) => Math.round(k.getBoundingClientRect().height))
+            .join(" vs "),
+      );
+      const aside = d.querySelector(".certificate-layout__aside");
+      const sticky = win.getComputedStyle(aside).position;
+      res.push("asidePosition=" + sticky);
+      const seal = d.querySelector(".certificate-layout__aside .certificate-layout__seal");
+      if (seal) {
+        const sr = seal.getBoundingClientRect();
+        const panel = d.querySelector(".lookup").getBoundingClientRect();
+        res.push(
+          "sealBottom=" +
+            Math.round(sr.bottom) +
+            " panelTop=" +
+            Math.round(panel.top) +
+            " gap=" +
+            Math.round(panel.top - sr.bottom),
+        );
+      }
+    }
+    const prose = d.querySelector(".privacy-page .prose");
+    if (prose) {
+      const kids = Array.from(prose.children).map((k) => k.tagName);
+      res.push("privacyChildOrder=" + kids.join(","));
+      const heads = Array.from(prose.querySelectorAll("h2"));
+      res.push(
+        "privacyHeadings=" +
+          heads.length +
+          " stranded: " +
+          heads
+            .map((h) => {
+              const r = h.getBoundingClientRect();
+              const n = h.nextElementSibling;
+              const nr = n ? n.getBoundingClientRect() : null;
+              const stranded = nr && Math.abs(nr.left - r.left) > 4;
+              return (
+                (stranded ? "STRANDED " : "ok ") +
+                JSON.stringify(h.textContent.slice(0, 20)) +
+                " top=" +
+                Math.round(r.top)
+              );
+            })
+            .join(" | "),
+      );
+      res.push(
+        "privacyColCount=" + win.getComputedStyle(prose).columnCount,
+      );
+    }
+    document.getElementById("out").textContent = res.join("\n");
+    document.title = "PROBE_DONE";
+  };
+</script>

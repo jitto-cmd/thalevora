@@ -37,16 +37,6 @@ export default function CertificatesPage() {
 
       <div className="shell page-section certificate-layout">
         <div>
-          <img
-            className="certificate-layout__seal"
-            src="/brand/thalevora-seal.png"
-            width={1200}
-            height={1220}
-            alt="THALÉVORA certificate seal"
-            loading="lazy"
-            decoding="async"
-          />
-
           <div className="prose">
             <h2>What a certificate records</h2>
             <p>
@@ -111,6 +101,16 @@ export default function CertificatesPage() {
         </div>
 
         <div className="certificate-layout__aside">
+          <img
+            className="certificate-layout__seal"
+            src="/brand/thalevora-seal.png"
+            width={1200}
+            height={1220}
+            alt="THALÉVORA certificate seal"
+            loading="lazy"
+            decoding="async"
+          />
+
           <CertificateLookup />
 
           <div className="prose" style={{ marginTop: "clamp(2rem, 4vw, 3rem)" }}>

@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>lookup probe</title>
+<pre id="out">running…</pre>
+<iframe id="f" style="width: 1200px; height: 900px; border: 0"></iframe>
+<script>
+  const f = document.getElementById("f");
+  f.src = "/certificates/";
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  f.onload = async () => {
+    await sleep(2000);
+    const d = f.contentDocument;
+    const win = f.contentWindow;
+    const res = [];
+    const input = () => d.querySelector(".lookup__input");
+    const button = () => d.querySelector(".lookup__button");
+    const status = () => d.querySelector(".lookup__result");
+    const submit = async (value) => {
+      input().value = "";
+      input().dispatchEvent(new win.Event("input", { bubbles: true }));
+      if (value !== null) {
+        const setter = Object.getOwnPropertyDescriptor(
+          win.HTMLInputElement.prototype,
+          "value",
+        ).set;
+        setter.call(input(), value);
+        input().dispatchEvent(new win.Event("input", { bubbles: true }));
+      }
+      button().click();
+      await sleep(300);
+      return status().textContent.replace(/\s+/g, " ").trim();
+    };
+
+    // 1. empty input
+    res.push("empty -> [" + (await submit("")) + "]");
+    // 2. whitespace-only input (normalises to empty)
+    res.push("whitespace-only -> [" + (await submit("   ")) + "]");
+    // 3. known-record candidate (registry currently has 0 records)
+    res.push("TH-COA-0001 -> [" + (await submit("TH-COA-0001")) + "]");
+    // 4. unknown record
+    res.push("BH-999 -> [" + (await submit("BH-999")) + "]");
+    // 5. normalised input: lowercase + padding + inner spaces
+    res.push(
+      "normalised '  th coa 0001 ' -> [" + (await submit("  th coa 0001 ")) + "]",
+    );
+
+    res.push("seal in aside=" + !!d.querySelector(".certificate-layout__aside .certificate-layout__seal"));
+    res.push("seal NOT in left col=" + !d.querySelector(".certificate-layout > div:first-child .certificate-layout__seal"));
+    res.push("first left-col element=" + (d.querySelector(".certificate-layout > div:first-child .prose h2") || {}).textContent);
+
+    document.getElementById("out").textContent = res.join("\n");
+    document.title = "PROBE_DONE";
+  };
+</script>

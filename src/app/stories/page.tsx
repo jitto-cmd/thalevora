@@ -50,14 +50,18 @@ export default function StoriesPage() {
       />
       <div className="shell page-section stories-index">
         <article className="story-index__item story-index__item--featured">
-          <p className="story-index__meta">{featured.pillar}</p>
-          <h2 className="story-index__title">
-            <Link href={`/stories/${featured.slug}/`}>{featured.title}</Link>
-          </h2>
-          <p className="story-index__standfirst">{featured.standfirst}</p>
-          <p className="story-index__date">
-            {formatDate(featured.date)} · {featured.author}
-          </p>
+          <div className="story-index__lead">
+            <p className="story-index__meta">{featured.pillar}</p>
+            <h2 className="story-index__title">
+              <Link href={`/stories/${featured.slug}/`}>{featured.title}</Link>
+            </h2>
+          </div>
+          <div className="story-index__aside">
+            <p className="story-index__standfirst">{featured.standfirst}</p>
+            <p className="story-index__date">
+              {formatDate(featured.date)} · {featured.author}
+            </p>
+          </div>
         </article>
         <ul className="story-index">
           {rest.map((story) => {
@@ -68,26 +72,43 @@ export default function StoriesPage() {
                 key={story.slug}
               >
                 {image ? (
-                  <img
-                    className="story-index__thumb"
-                    src={image.src}
-                    width={image.width}
-                    height={image.height}
-                    alt={image.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : null}
-                <div className="story-index__body">
-                  <p className="story-index__meta">{story.pillar}</p>
-                  <h2 className="story-index__title">
-                    <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
-                  </h2>
-                  <p className="story-index__standfirst">{story.standfirst}</p>
-                  <p className="story-index__date">
-                    {formatDate(story.date)} · {story.author}
-                  </p>
-                </div>
+                  <>
+                    <img
+                      className="story-index__thumb"
+                      src={image.src}
+                      width={image.width}
+                      height={image.height}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="story-index__body">
+                      <p className="story-index__meta">{story.pillar}</p>
+                      <h2 className="story-index__title">
+                        <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
+                      </h2>
+                      <p className="story-index__standfirst">{story.standfirst}</p>
+                      <p className="story-index__date">
+                        {formatDate(story.date)} · {story.author}
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="story-index__lead">
+                      <p className="story-index__meta">{story.pillar}</p>
+                      <h2 className="story-index__title">
+                        <Link href={`/stories/${story.slug}/`}>{story.title}</Link>
+                      </h2>
+                    </div>
+                    <div className="story-index__aside">
+                      <p className="story-index__standfirst">{story.standfirst}</p>
+                      <p className="story-index__date">
+                        {formatDate(story.date)} · {story.author}
+                      </p>
+                    </div>
+                  </>
+                )}
               </li>
             );
           })}

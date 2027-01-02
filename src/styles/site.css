@@ -1385,47 +1385,61 @@ span.work-detail__artist {
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
 }
 
-/* --- Stories index: full-width editorial rows ----------------------------- */
+/* --- Stories index: two-column editorial grid ---------------------------- */
+/* The list stays a single column of full-width rows; each row splits
+   internally so no row leaves an unused strip on the right. */
 .stories-index .story-index {
-  /* One editorial row per article (was a two-column grid). Rows are
-     separated by their own padding and rule — no extra grid gap. */
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
+  border-top: none; /* the featured block carries its own rules */
 }
 
-/* Bracket the featured entry so the list reads as one intentional block.
-   Higher specificity than the row rule below so display stays block. */
-.stories-index .story-index__item.story-index__item--featured {
-  display: block;
-  border-top: 1px solid var(--rule);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.stories-index .story-index__item--featured .story-index__title {
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-}
-
-.stories-index .story-index__item--featured .story-index__standfirst {
-  max-width: 72ch;
-  font-size: 1.05rem;
-}
-
-/* Each article: material thumbnail beside its text, full content width. */
+/* Shared row rhythm for every entry (featured and secondary alike). */
 .stories-index .story-index__item {
   display: grid;
-  grid-template-columns: clamp(240px, 26vw, 400px) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(1.5rem, 3vw, 3.25rem);
   align-items: start;
   padding: clamp(2rem, 4vw, 3.25rem) 0;
 }
 
-/* Square artwork thumbnails are shown in full — never cropped. */
+/* Featured lead: title block left, standfirst/date right, bracketed by
+   restrained rules so it reads as the opening statement. */
+.stories-index > .story-index__item--featured {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stories-index > .story-index__item--featured .story-index__title {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  margin-top: 0.75rem;
+}
+
+.stories-index > .story-index__item--featured .story-index__standfirst {
+  font-size: 1.05rem;
+  max-width: 64ch;
+}
+
+/* Image-led secondary: larger artwork left, editorial content centred
+   against it so the taller image never leaves an uneven baseline. */
+.stories-index .story-index > .story-index__item:not(.story-index__item--no-media) {
+  grid-template-columns: clamp(360px, 38vw, 560px) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* Text-only secondary: title block left, description right. */
+.stories-index .story-index > .story-index__item--no-media {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+/* Artwork at its natural aspect ratio — larger, never distorted or cropped. */
 .stories-index .story-index__thumb {
   width: 100%;
   max-width: none;
   max-height: none;
+  height: auto;
   margin: 0;
-  aspect-ratio: 1 / 1;
+  align-self: center;
 }
 
 .stories-index .story-index__title {
@@ -1434,7 +1448,7 @@ span.work-detail__artist {
 }
 
 .stories-index .story-index__standfirst {
-  max-width: 70ch;
+  max-width: 68ch;
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -1443,31 +1457,31 @@ span.work-detail__artist {
   margin-top: 1.1rem;
 }
 
-/* Text-only article (no related artwork): the body spans the full row so
-   the card stays balanced beside image-led entries. */
-.stories-index .story-index__item--no-media .story-index__body {
-  grid-column: 1 / -1;
-  max-width: 82ch;
-}
-
 @media (max-width: 768px) {
-  .stories-index .story-index__item {
+  .stories-index > .story-index__item--featured,
+  .stories-index .story-index > .story-index__item,
+  .stories-index .story-index > .story-index__item:not(.story-index__item--no-media),
+  .stories-index .story-index > .story-index__item--no-media {
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(1.25rem, 4vw, 2rem);
+    align-items: start;
   }
 
   .stories-index .story-index__thumb {
     max-width: min(100%, 24rem);
+    align-self: start;
   }
 }
 
 /* --- Certificates: balanced columns, readable measure --------------------- */
 /* Column ratio only above the stacking breakpoint — the base rule is
-   declared earlier at equal specificity, so it must not win below 769px. */
+   declared earlier at equal specificity, so it must not win below 769px.
+   1.1fr / 1fr: explanatory copy gets the slightly wider measure while the
+   seal + lookup column keeps enough weight to anchor the right side. */
 @media (min-width: 769px) {
   .certificate-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 4.5vw, 4.5rem);
   }
 }
 
@@ -1481,29 +1495,29 @@ span.work-detail__artist {
   line-height: 1.72;
 }
 
-/* Section headings sit a clear step below the page title (hierarchy). */
+/* Section headings sit a clear step below the page title (hierarchy) with
+   tightened top margins — the columns no longer need breathing room that
+   the removed seal gap used to provide. */
 .certificate-layout .prose h2 {
   font-size: clamp(1.4rem, 2vw, 1.7rem);
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
 }
 
+/* The seal sits in the lookup column, directly above the panel, so the
+   emblem reads as part of the verification function. Sized for the
+   narrower column rather than the old full-width placement. */
 .certificate-layout__seal {
-  width: clamp(150px, 18vw, 280px);
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  width: clamp(104px, 12vw, 164px);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
-/* The lookup column follows the reader down the long explanatory column.
-   Sticky only where the viewport is tall enough to show the whole panel. */
-@media (min-width: 769px) and (min-height: 760px) {
-  .certificate-layout__aside {
-    position: sticky;
-    top: clamp(2rem, 4vw, 3rem);
-  }
-}
+/* Sticky removed: the seal + lookup now form one grouped column that no
+   longer needs to follow the reader down the explanatory text. */
 
 /* --- Certificate lookup: more prominent panel and controls ---------------- */
 .lookup {
   border: 1px solid var(--rule);
-  padding: clamp(2rem, 4.5vw, 3rem);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
 .lookup__title {
@@ -1514,13 +1528,17 @@ span.work-detail__artist {
   font-size: 0.95rem;
 }
 
+.lookup__form {
+  gap: 0.85rem;
+}
+
 .lookup__input {
-  padding: 1rem 1.1rem;
+  padding: 1rem 1.15rem;
   font-size: 1rem;
 }
 
 .lookup__button {
-  padding: 1rem 2rem;
+  padding: 1rem 2.25rem;
   font-size: 0.78rem;
 }
 
@@ -1535,6 +1553,33 @@ span.work-detail__artist {
 
 .privacy-page .prose h2 {
   font-size: clamp(1.4rem, 2vw, 1.7rem);
+}
+
+/* --- Privacy notice: sequential two-column reading layout ----------------- */
+/* Multi-column keeps the document's original section order: content flows
+   down the first column, then continues at the top of the second. Both
+   columns fill, so the full desktop width is used with no right-hand strip
+   left unused. Applied from 900px so each column keeps a readable measure
+   (~50ch+); tablet and mobile stay single-column in the original order. */
+@media (min-width: 900px) {
+  .privacy-page .prose {
+    max-width: 100%;
+    column-count: 2;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  /* Headings never strand at the bottom of a column: each stays with the
+     paragraph that follows it, and short paragraphs are not split across
+     the column break. */
+  .privacy-page .prose h2 {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .privacy-page .prose p,
+  .privacy-page .prose ul {
+    break-inside: avoid;
+  }
 }
 
 
