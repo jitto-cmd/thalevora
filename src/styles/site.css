@@ -585,6 +585,53 @@
   }
 }
 
+/* --- Footer social: quiet icon row between nav and copyright -------------- */
+/* Sits inside the nav column (right-aligned with the links above it) so the
+   navigation and social block read as one unit above the copyright line. */
+.site-footer__social {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(0.75rem, 1.5vw, 1.1rem);
+}
+
+/* 40px touch target around a 20px glyph (WCAG 2.5.8 minimum is 24px). */
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: rgba(245, 242, 234, 0.85);
+  text-decoration: none;
+  transition: color var(--speed) var(--ease);
+}
+
+.site-footer__social a + a {
+  margin-left: 0.5rem;
+}
+
+.site-footer__social a:hover {
+  color: var(--gold-on-dark);
+}
+
+.site-footer__social a:focus-visible {
+  color: var(--gold-on-dark);
+  outline: 1px solid var(--gold-on-dark);
+  outline-offset: 2px;
+}
+
+.site-footer__social svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 767px) {
+  .site-footer__social {
+    justify-content: flex-start;
+  }
+}
+
 /* --- Page scaffolding ----------------------------------------------------- */
 .page-head {
   padding-top: var(--section-y);
@@ -1503,12 +1550,13 @@ span.work-detail__artist {
   margin-top: clamp(1.75rem, 3vw, 2.25rem);
 }
 
-/* The seal sits in the lookup column, directly above the panel, so the
-   emblem reads as part of the verification function. Sized for the
-   narrower column rather than the old full-width placement. */
+/* Option A: the seal sits centred above the lookup panel at a restrained
+   76–88px diameter with 16–20px clearance — emblem artwork untouched. */
 .certificate-layout__seal {
-  width: clamp(104px, 12vw, 164px);
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: block;
+  width: clamp(76px, 5.8vw, 88px);
+  height: auto;
+  margin: 0 auto clamp(16px, 1.4vw, 20px);
 }
 
 /* Sticky removed: the seal + lookup now form one grouped column that no

@@ -1,10 +1,55 @@
 import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
 
+/*
+ * Monochrome outline glyphs — warm ivory, gold on hover/focus via
+ * currentColor. Official profiles only; no placeholder links.
+ */
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
+      <circle cx="12" cy="12" r="4.25" />
+      <circle cx="17.35" cy="6.65" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="8.75" />
+      <path d="M11.1 17.4v-7c0-1.7 1-2.8 2.6-2.8.8 0 1.5.3 2.1.9" />
+      <path d="M9.5 12.5h4.4" />
+    </svg>
+  );
+}
+
 /**
  * Near-black footer: wordmark and tagline left; concise navigation and
- * contact route right. Social links appear only once official URLs exist
- * — no invented profiles (Master Plan A³ and A¹⁰).
+ * contact route right; a quiet icon row for the confirmed official social
+ * profiles between the navigation and the copyright line (Master Plan A³
+ * and A¹⁰ — no invented profiles).
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -26,24 +71,33 @@ export function SiteFooter() {
                 <Link href={item.href}>{item.label}</Link>
               </li>
             ))}
-            {site.instagram ? (
-              <li>
-                <a href={site.instagram} rel="me noopener noreferrer" target="_blank">
-                  Instagram
-                </a>
-              </li>
-            ) : null}
-            {site.facebook ? (
-              <li>
-                <a href={site.facebook} rel="me noopener noreferrer" target="_blank">
-                  Facebook
-                </a>
-              </li>
-            ) : null}
             <li>
               <Link href="/enquire/">Contact</Link>
             </li>
           </ul>
+
+          <nav className="site-footer__social" aria-label="Social media">
+            {site.instagram ? (
+              <a
+                href={site.instagram}
+                aria-label="THALÉVORA on Instagram"
+                rel="me noopener noreferrer"
+                target="_blank"
+              >
+                <InstagramIcon />
+              </a>
+            ) : null}
+            {site.facebook ? (
+              <a
+                href={site.facebook}
+                aria-label="THALÉVORA on Facebook"
+                rel="me noopener noreferrer"
+                target="_blank"
+              >
+                <FacebookIcon />
+              </a>
+            ) : null}
+          </nav>
         </div>
       </div>
 

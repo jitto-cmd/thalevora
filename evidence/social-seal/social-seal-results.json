@@ -1,0 +1,107 @@
+﻿{
+  "social": {
+    "present": true,
+    "orderNavThenSocialThenLegal": true,
+    "footerBackground": "rgb(23, 23, 22)",
+    "navLinkCount": 7,
+    "navHasInstagramText": false,
+    "navHasFacebookText": false,
+    "anchors": [
+      {
+        "href": "https://www.instagram.com/thalevora/",
+        "ariaLabel": "THAL├ëVORA on Instagram",
+        "target": "_blank",
+        "rel": "me noopener noreferrer",
+        "svgAriaHidden": "true",
+        "touchTarget": "40x40",
+        "glyph": "20x20",
+        "color": "rgba(245, 242, 234, 0.85)"
+      },
+      {
+        "href": "https://www.facebook.com/thalevora",
+        "ariaLabel": "THAL├ëVORA on Facebook",
+        "target": "_blank",
+        "rel": "me noopener noreferrer",
+        "svgAriaHidden": "true",
+        "touchTarget": "40x40",
+        "glyph": "20x20",
+        "color": "rgba(245, 242, 234, 0.85)"
+      }
+    ],
+    "goldVar": "#d9b36a"
+  },
+  "socialStates": {
+    "default": "rgba(245, 242, 234, 0.85)",
+    "hover": "rgb(217, 179, 106)",
+    "focus": {
+      "color": "rgb(217, 179, 106)",
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "outlineColor": "rgb(217, 179, 106)"
+    }
+  },
+  "socialMobile": {
+    "justify": "flow-start",
+    "firstAnchorLeft": 20,
+    "containerLeft": 20,
+    "touchTarget": "40x40",
+    "overflow": false
+  },
+  "seal": {
+    "390": {
+      "width": 76,
+      "height": 77.3,
+      "centreOffset": 0,
+      "gapAbovePanel": 16,
+      "display": "block",
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "panelTop": 2153,
+      "sealBottom": 2137
+    },
+    "768": {
+      "width": 76,
+      "height": 77.3,
+      "centreOffset": 0,
+      "gapAbovePanel": 16,
+      "display": "block",
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "panelTop": 1495,
+      "sealBottom": 1479
+    },
+    "1024": {
+      "width": 76,
+      "height": 77.3,
+      "centreOffset": 0,
+      "gapAbovePanel": 16,
+      "display": "block",
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "panelTop": 464,
+      "sealBottom": 448
+    },
+    "1280": {
+      "width": 76,
+      "height": 77.3,
+      "centreOffset": 0,
+      "gapAbovePanel": 17.9,
+      "display": "block",
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "panelTop": 530,
+      "sealBottom": 512
+    },
+    "1440": {
+      "width": 83.5,
+      "height": 84.9,
+      "centreOffset": 0,
+      "gapAbovePanel": 20,
+      "display": "block",
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "panelTop": 568,
+      "sealBottom": 548
+    }
+  }
+}
