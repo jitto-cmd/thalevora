@@ -103,5 +103,6 @@ export interface Site {
   /** PENDING-CONFIRMATION: official profiles. Empty string = intentionally hidden. */
   instagram: string;
   facebook: string;
+  pinterest: string;
   enquiriesNote: string;
 }

@@ -45,6 +45,27 @@ function FacebookIcon() {
   );
 }
 
+function PinterestIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="8.75" />
+      <path d="M10.1 17.5V7.4h2.4a2.85 2.85 0 0 1 0 5.7h-2.4" />
+      <path d="M10.1 17.5c.4 1 1.4 1.7 2.6 1.7" />
+    </svg>
+  );
+}
+
 /**
  * Near-black footer: wordmark and tagline left; concise navigation and
  * contact route right; a quiet icon row for the confirmed official social
@@ -95,6 +116,16 @@ export function SiteFooter() {
                 target="_blank"
               >
                 <FacebookIcon />
+              </a>
+            ) : null}
+            {site.pinterest ? (
+              <a
+                href={site.pinterest}
+                aria-label="THALÉVORA on Pinterest"
+                rel="me noopener noreferrer"
+                target="_blank"
+              >
+                <PinterestIcon />
               </a>
             ) : null}
           </nav>

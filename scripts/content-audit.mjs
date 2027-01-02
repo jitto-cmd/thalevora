@@ -75,6 +75,7 @@ if (site.url === PLACEHOLDER_URL) pending.push(`canonical domain (${site.url})`)
 if (site.email === PLACEHOLDER_EMAIL) pending.push(`contact email (${site.email})`);
 if (!site.instagram) pending.push("Instagram URL");
 if (!site.facebook) pending.push("Facebook URL");
+if (!site.pinterest) pending.push("Pinterest URL");
 
 // Enquiry routes must all be prefilled mailto links on a static host.
 for (const pathway of enquiries.pathways) {

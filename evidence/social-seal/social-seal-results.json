@@ -26,6 +26,16 @@
         "touchTarget": "40x40",
         "glyph": "20x20",
         "color": "rgba(245, 242, 234, 0.85)"
+      },
+      {
+        "href": "https://www.pinterest.com/thalevora/",
+        "ariaLabel": "THAL├ëVORA on Pinterest",
+        "target": "_blank",
+        "rel": "me noopener noreferrer",
+        "svgAriaHidden": "true",
+        "touchTarget": "40x40",
+        "glyph": "20x20",
+        "color": "rgba(245, 242, 234, 0.85)"
       }
     ],
     "goldVar": "#d9b36a"

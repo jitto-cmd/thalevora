@@ -1,0 +1,124 @@
+﻿{
+  "footer": {
+    "390": {
+      "present": true,
+      "orderOk": true,
+      "protocol": "https:",
+      "canonical": "https://thalevora.com/",
+      "overflow": false,
+      "navTextLinks": false,
+      "anchors": [
+        {
+          "href": "https://www.instagram.com/thalevora/",
+          "ariaLabel": "THAL├ëVORA on Instagram",
+          "rel": "me noopener noreferrer",
+          "target": "_blank",
+          "svgAriaHidden": "true",
+          "touch": "40x40",
+          "color": "rgba(245, 242, 234, 0.85)",
+          "justify": "flow-start"
+        },
+        {
+          "href": "https://www.facebook.com/thalevora",
+          "ariaLabel": "THAL├ëVORA on Facebook",
+          "rel": "me noopener noreferrer",
+          "target": "_blank",
+          "svgAriaHidden": "true",
+          "touch": "40x40",
+          "color": "rgba(245, 242, 234, 0.85)",
+          "justify": "flow-start"
+        }
+      ],
+      "newErrors": []
+    },
+    "1440": {
+      "present": true,
+      "orderOk": true,
+      "protocol": "https:",
+      "canonical": "https://thalevora.com/",
+      "overflow": false,
+      "navTextLinks": false,
+      "anchors": [
+        {
+          "href": "https://www.instagram.com/thalevora/",
+          "ariaLabel": "THAL├ëVORA on Instagram",
+          "rel": "me noopener noreferrer",
+          "target": "_blank",
+          "svgAriaHidden": "true",
+          "touch": "40x40",
+          "color": "rgba(245, 242, 234, 0.85)",
+          "justify": "flow-end"
+        },
+        {
+          "href": "https://www.facebook.com/thalevora",
+          "ariaLabel": "THAL├ëVORA on Facebook",
+          "rel": "me noopener noreferrer",
+          "target": "_blank",
+          "svgAriaHidden": "true",
+          "touch": "40x40",
+          "color": "rgba(245, 242, 234, 0.85)",
+          "justify": "flow-end"
+        }
+      ],
+      "newErrors": []
+    }
+  },
+  "socialStates": {
+    "default": "rgba(245, 242, 234, 0.85)",
+    "hover": "rgb(217, 179, 106)",
+    "focus": {
+      "color": "rgb(217, 179, 106)",
+      "outlineStyle": "solid",
+      "outlineWidth": "1px",
+      "outlineColor": "rgb(217, 179, 106)"
+    }
+  },
+  "seal": {
+    "390": {
+      "width": 76,
+      "centreOffset": 0,
+      "gap": 16,
+      "marginBottom": 16,
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "lookupPresent": true,
+      "overflow": false,
+      "newErrors": []
+    },
+    "1440": {
+      "width": 83.5,
+      "centreOffset": 0,
+      "gap": 20,
+      "marginBottom": 20,
+      "aspectNatural": 0.9836,
+      "aspectRendered": 0.9836,
+      "lookupPresent": true,
+      "overflow": false,
+      "newErrors": []
+    }
+  },
+  "artwork": {
+    "title": "The Pearl Legacy ΓÇö THAL├ëVORA",
+    "h1": "The Pearl Legacy",
+    "overflow": false,
+    "images": 5,
+    "broken": 0,
+    "newErrors": []
+  },
+  "pages": {
+    "/stories/": {
+      "overflow": false,
+      "broken": 0,
+      "privacyColCount": null,
+      "storyRows": 3
+    },
+    "/privacy/": {
+      "overflow": false,
+      "broken": 0,
+      "privacyColCount": "2",
+      "storyRows": 0
+    }
+  },
+  "totalConsoleErrors": 0,
+  "allConsoleErrors": []
+}
