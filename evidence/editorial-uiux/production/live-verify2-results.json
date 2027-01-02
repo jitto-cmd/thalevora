@@ -1,0 +1,34 @@
+﻿{
+  "header": {
+    "present": true,
+    "links": [
+      "Works",
+      "Stories",
+      "Artists",
+      "Certificates",
+      "Enquire"
+    ],
+    "imgs": [
+      {
+        "alt": "THAL├ëVORA ΓÇö home",
+        "ok": true
+      }
+    ]
+  },
+  "artworkPage": {
+    "title": "The Pearl Legacy ΓÇö THAL├ëVORA",
+    "h1": "The Pearl Legacy",
+    "overflow": false,
+    "images": 5,
+    "broken": 0,
+    "headerPresent": true,
+    "footerPresent": true
+  },
+  "privacyWording": {
+    "liveLength": 2113,
+    "localLength": 2113,
+    "identical": true,
+    "liveHash": "68c02835d10d0b3e",
+    "localHash": "68c02835d10d0b3e"
+  }
+}
